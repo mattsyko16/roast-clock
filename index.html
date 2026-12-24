@@ -40,17 +40,18 @@ header{background:#141922;border-color:#2b3445}
 #timeline .event{box-shadow:none}
 #timeline .event-list{gap:6px}
 @media(max-width:650px){.brand strong{font-size:20px}.version-tag{font-size:.64rem}.brand small{display:block;font-size:9px}.header-inner{gap:6px}.brand{gap:6px}.version-tag{display:none}.meal-name{font-size:32px}.board-heading{grid-template-columns:60px minmax(0,1fr);gap:8px;padding:9px 9px}.board-heading span:last-child{display:none}#timeline .time-group{padding:7px 5px 7px 0;gap:8px}#timeline .time-stamp{padding-left:5px}}
+.meal-actions,.clock-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.meal-actions button,.clock-actions button{font-size:.9rem;min-height:40px;border-radius:7px}.clock-actions .primary{min-width:145px}.clock-state{color:#b4ccff;background:#1b2b47;border:1px solid #344d78;border-radius:7px;padding:8px 10px;font-size:.85rem;font-weight:750}.meal-actions span{background:#344d78;border-radius:10px;color:#e3ecff;font-size:.78rem;margin-left:4px;padding:2px 6px}.save-meal-form{display:flex;align-items:end;gap:9px;margin-bottom:14px}.save-meal-form label{flex:1;min-width:0}.meal-library-row{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#1a2130;border:1px solid #344055;padding:12px;border-radius:9px;margin-top:8px}.meal-library-row strong{display:block;font-size:1rem;overflow-wrap:anywhere}.meal-library-row small{color:#aab5c6;display:block;font-size:.82rem;margin-top:3px}.meal-library-actions{display:flex;gap:6px;flex-shrink:0}.meal-library-actions button{font-size:.82rem;padding:7px 11px;min-height:40px}.meal-library-row .danger{color:#ff9b91}.clock-panel .countdown.idle{color:#aab5c6}.meal-empty{padding:14px;color:#aab5c6;text-align:center;border:1px dashed #344055;border-radius:8px;margin-top:14px}@media(max-width:650px){.meal-actions,.clock-actions{margin-top:10px}.meal-actions button{font-size:.82rem}.meal-library-row{align-items:flex-start;flex-wrap:wrap}.save-meal-form{flex-wrap:wrap}.save-meal-form label{min-width:200px}}
 </style></head>
 <body>
-<header><div class="header-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="11" stroke="currentColor" stroke-width="2"/><path d="M16 9v8l5 3M12 3h8M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><strong>Roast Clock</strong><small>V2.1 · Cooking dashboard</small></div></div><span class="version-tag">DACC DARK · V2.1</span><button id="wake" class="ghost light" type="button">Keep screen on</button></div></header>
+<header><div class="header-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="11" stroke="currentColor" stroke-width="2"/><path d="M16 9v8l5 3M12 3h8M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><strong>Roast Clock</strong><small>V2.2 · Cooking dashboard</small></div></div><span class="version-tag">DACC DARK · V2.2</span><button id="wake" class="ghost light" type="button">Keep screen on</button></div></header>
 <main>
-<section class="hero"><div class="plan"><label for="plan-name" class="eyebrow">YOUR MEAL</label><input id="plan-name" class="meal-name" value="Roast dinner" maxlength="60" aria-label="Meal name"><div class="serve-fields"><label>Serve date<input id="serve-date" type="date" required></label><label>Serve time<input id="serve-time" type="time" required></label></div><div class="serve-shortcuts"><button type="button" data-serve="-15">−15 min</button><button type="button" data-serve="15">+15 min</button></div></div><div class="clock-panel"><div class="eyebrow" id="count-label">TIME UNTIL SERVING</div><div id="countdown" class="countdown">--:--:--</div><span id="serve-long"></span><div class="progress-track"><div id="progress-bar"></div></div><div id="progress-text" class="progress-text">No dishes yet</div></div></section>
+<section class="hero"><div class="plan"><label for="plan-name" class="eyebrow">YOUR MEAL</label><input id="plan-name" class="meal-name" value="Roast dinner" maxlength="60" aria-label="Meal name"><div class="serve-fields"><label>Serve date<input id="serve-date" type="date" required></label><label>Serve time<input id="serve-time" type="time" required></label></div><div class="serve-shortcuts"><button type="button" data-serve="-15">−15 min</button><button type="button" data-serve="15">+15 min</button></div><div class="meal-actions"><button id="save-meal-open" type="button" class="ghost">Save meal</button><button id="meals-open" type="button" class="ghost">Saved meals <span id="meals-count">0</span></button></div></div><div class="clock-panel"><div class="eyebrow" id="count-label">READY TO START</div><div id="countdown" class="countdown">--:--:--</div><span id="serve-long"></span><div class="clock-actions"><button id="start-clock" class="primary" type="button">Start cooking</button><span id="clock-state" class="clock-state" hidden>Clock running</span><button id="stop-clock" class="ghost" type="button" hidden>Reset clock</button></div><div class="progress-track"><div id="progress-bar"></div></div><div id="progress-text" class="progress-text">No dishes yet</div></div></section>
 <section class="next-card" aria-live="off"><div class="next-icon" id="next-icon" aria-hidden="true">◷</div><div><div class="eyebrow" id="next-label">NEXT UP</div><h2 id="next-title">Add your dishes</h2><div id="next-detail">Choose what you're cooking to build your timeline.</div></div><strong id="next-time"></strong></section>
 <div id="alerts" class="alerts" aria-live="polite"></div>
 <div class="quick-tools"><button id="meat-open" class="tool-tile" type="button"><span class="tool-symbol">∑</span><span><strong>Meat calculator</strong><small>Weight, cooking time &amp; oven settings</small></span></button><button id="temp-open" class="tool-tile" type="button"><span class="tool-symbol">°C</span><span><strong>Temperature guide</strong><small>Fan &amp; conventional</small></span></button></div><div class="controls"><nav class="tabs" aria-label="Planner views"><button id="tab-timeline" class="active" type="button" aria-selected="true">Timeline</button><button id="tab-dishes" type="button" aria-selected="false">Dishes <span id="dish-count">0</span></button></nav><button id="add" type="button" class="primary">＋ Add dish</button></div>
 <section id="timeline-view" class="view"><div class="view-head"><div><h2>Cooking order</h2><p>Starts and checks, earliest first.</p></div><label class="check"><input type="checkbox" id="show-done"> Show done</label></div><div class="board-heading" aria-hidden="true"><span>Time</span><span>Cooking task / dish</span><span>Controls</span></div><div id="timeline"></div></section>
 <section id="dishes-view" class="view" hidden><div class="view-head"><div><h2>What's cooking?</h2><p>Change timings or move dishes without losing your plan.</p></div></div><div id="dishes"></div></section>
-<details class="guide"><summary>How to use Roast Clock</summary><ol><li>Choose your serving date and time.</li><li>Add dishes; check cook, prep and rest times against the packaging or recipe.</li><li>Use the timeline to prep, start and check each dish. Starting late or early adjusts its own check time.</li><li>Shift a dish by 5 minutes or set a precise start; the other dishes remain where they were. Change serving time to shift all unstarted dishes.</li></ol><p>Timeline entries are planning estimates, not proof food is cooked. The meat calculator assumes fresh or completely thawed, unstuffed meat; the package or cut-specific recipe always takes priority. Preheat the oven before cooking. Use your pack/recipe and a clean thermometer. For poultry the FSA recommends checking the thickest part reaches 70°C for 2 minutes or 75°C for 30 seconds. <a href="https://www.food.gov.uk/safety-hygiene/cooking-your-food" target="_blank" rel="noopener noreferrer">Food Standards Agency cooking guidance</a>.</p><p>For holding food hot use appropriate safe temperature control. The countdown is visual, not a background alarm; keep the app open while cooking. Your plan is saved on this browser only.</p></details>
+<details class="guide"><summary>How to use Roast Clock</summary><ol><li>Choose your serving date and time.</li><li>Add dishes; check cook, prep and rest times against the packaging or recipe.</li><li>Press Start cooking when ready. The countdown starts then, without moving the target serving time.</li><li>Save your meal as a named template and load it for another roast; timings and weights are retained without previous cooking progress.</li><li>Use the timeline to prep, start and check each dish. Starting late or early adjusts its own check time.</li><li>Shift a dish by 5 minutes or set a precise start; the other dishes remain where they were. Change serving time to shift all unstarted dishes.</li></ol><p>Timeline entries are planning estimates, not proof food is cooked. The meat calculator assumes fresh or completely thawed, unstuffed meat; the package or cut-specific recipe always takes priority. Preheat the oven before cooking. Use your pack/recipe and a clean thermometer. For poultry the FSA recommends checking the thickest part reaches 70°C for 2 minutes or 75°C for 30 seconds. <a href="https://www.food.gov.uk/safety-hygiene/cooking-your-food" target="_blank" rel="noopener noreferrer">Food Standards Agency cooking guidance</a>.</p><p>For holding food hot use appropriate safe temperature control. The countdown is visual, not a background alarm; keep the app open while cooking. Your current plan and saved meal templates are stored on this browser only.</p></details>
 <footer><button id="reset-progress" type="button" class="ghost">Reuse dishes / reset progress</button><button id="clear-plan" type="button" class="ghost danger">Clear plan</button><span id="saved">Saved on this device</span></footer>
 </main>
 <dialog id="picker-dialog"><div class="dialog-head"><div><div class="eyebrow">BUILD YOUR MENU</div><h2>Add a dish</h2></div><button class="icon-button" data-close="picker-dialog" type="button" aria-label="Close">×</button></div><div class="dialog-body"><label class="search-label">Find a dish<input type="search" id="preset-search" placeholder="Search turkey, potatoes, gravy…"></label><button id="custom" class="primary full">＋ Custom dish or task</button><div id="preset-list"></div></div></dialog>
@@ -74,6 +75,7 @@ header{background:#141922;border-color:#2b3445}
 <div class="table-wrap"><table class="temp-table"><thead><tr><th>Dish</th><th>Fan</th><th>Conventional</th></tr></thead><tbody id="temp-rows"></tbody></table></div>
 <div class="reference-card"><strong>Meat probe guidance</strong><p>Poultry, sausages, pork and other foods requiring thorough cooking: check the thickest part reaches 70°C for 2 minutes or 75°C for 30 seconds. Don't use a timer as proof of safety. Intact beef and lamb can be pink only when the outside is fully cooked; rolled, stuffed and minced meat must be cooked through.</p><a href="https://www.gov.uk/government/publications/christmas-food-hygiene/christmas-food-hygiene" target="_blank" rel="noopener">FSA festive food safety</a></div>
 </div></dialog>
+<dialog id="meals-dialog"><div class="dialog-head"><div><div class="eyebrow">ROAST CLOCK / MEAL LIBRARY</div><h2>Saved meals</h2></div><button class="icon-button" data-close="meals-dialog" type="button" aria-label="Close">×</button></div><div class="dialog-body"><form id="save-meal-form" class="save-meal-form"><label>Save current menu as<input id="meal-template-name" maxlength="60" required placeholder="e.g. Christmas roast"></label><button id="save-meal-button" class="primary" type="submit">Save meal</button></form><p class="hint">Saves your dishes, weights, equipment, cook/prep/rest times and manual timing shifts. Loading a saved meal uses your selected serving date/time with a fresh countdown and no previous cooking progress.</p><div id="meals-list"></div><div id="meals-message" class="hint" role="status"></div></div></dialog>
 <div id="toast" role="status" class="toast" hidden></div>
 <script>
 'use strict';
@@ -110,7 +112,7 @@ const uid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID()
 const pad=n=>String(n).padStart(2,'0');
 function localValue(n){const d=new Date(n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
 function defaultServe(now=Date.now()){const d=new Date(now);d.setHours(13,0,0,0);if(d.getTime()<=now || (d.getMonth()===11&&d.getDate()===24))d.setDate(d.getDate()+1);return d.getTime()}
-function newPlan(now=Date.now()){return {name:'Roast dinner',serve:defaultServe(now),dishes:[],showDone:false}}
+function newPlan(now=Date.now()){return {name:'Roast dinner',serve:defaultServe(now),dishes:[],showDone:false,clockStarted:null}}
 function newDish(p={}){return {id:uid(),name:p.name||'',cook:p.cook===undefined?null:p.cook,prep:p.prep||0,rest:p.rest||0,method:p.method||'Oven',temp:p.temp||'',note:p.note||'',shift:0,preheat:p.preheat||0,ovenDone:null,meat:p.meat??null,prepDone:null,started:null,finished:null}}
 const validDish=d=>Number.isFinite(d.cook)&&d.cook>=0;
 function schedule(d,serve){
@@ -133,8 +135,20 @@ function events(plan){return plan.dishes.flatMap(d=>{
  }).sort((a,b)=>a.at-b.at||['oven','prep','check','ready','start'].indexOf(a.key)-['oven','prep','check','ready','start'].indexOf(b.key)||a.dish.localeCompare(b.dish))}
 function shiftTo(d,serve,time){return Math.round((time-(serve-(d.cook+d.rest)*M))/M)}
 function conflicts(plan){const out=[];const ds=plan.dishes.filter(d=>d.method==='Oven'&&d.temp.trim()&&validDish(d)&&!d.finished);for(let i=0;i<ds.length;i++){for(let j=i+1;j<ds.length;j++){let a=ds[i],b=ds[j],x=schedule(a,plan.serve),y=schedule(b,plan.serve);if(a.temp.trim().toLowerCase()!==b.temp.trim().toLowerCase()&&x.start<y.check&&y.start<x.check)out.push([a.name,b.name])}}return out}
-function clearProgress(plan){return {...plan,dishes:plan.dishes.map(d=>({...d,prepDone:null,ovenDone:null,started:null,finished:null,shift:0}))}}
-return {presets,uid,localValue,defaultServe,newPlan,newDish,validDish,schedule,events,shiftTo,conflicts,clearProgress,M}
+function clearProgress(plan){return {...plan,clockStarted:null,showDone:false,dishes:plan.dishes.map(d=>({...d,prepDone:null,ovenDone:null,started:null,finished:null,shift:0}))}}
+function templateFromPlan(plan,name,now=Date.now(),id=uid()){
+ return {id,name:String(name).trim(),savedAt:now,ovenMode:plan.ovenMode||'fan',dishes:plan.dishes.map(d=>{
+ const {id,prepDone,ovenDone,started,finished,...settings}=d;return JSON.parse(JSON.stringify(settings))
+ })}
+}
+function planFromTemplate(template,serve){
+ return {name:template.name,serve:Number.isFinite(serve)?serve:defaultServe(),dishes:template.dishes.map(d=>({...JSON.parse(JSON.stringify(d)),id:uid(),prepDone:null,ovenDone:null,started:null,finished:null})),showDone:false,clockStarted:null,ovenMode:template.ovenMode||'fan'}
+}
+function clockState(plan,now=Date.now()){
+ const running=Number.isFinite(plan.clockStarted);
+ return {running,delta:running?plan.serve-now:null,startedAt:running?plan.clockStarted:null}
+}
+return {presets,uid,localValue,defaultServe,newPlan,newDish,validDish,schedule,events,shiftTo,conflicts,clearProgress,templateFromPlan,planFromTemplate,clockState,M}
 });
 
 </script><script>
@@ -201,8 +215,9 @@ return {meats,calc,infer,sides,guide,tempLabel,FSA,cookSafe};
 'use strict';
 const C=RoastCore,R=RoastMeat,$=id=>document.getElementById(id),M=C.M,KEY='roast-clock-v1';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let plan=C.newPlan(),activeView='timeline',editing=null,toastTimer,wakeLock=null,wantWake=false;
+let plan=C.newPlan(),activeView='timeline',editing=null,toastTimer,wakeLock=null,wantWake=false,meals=[];const MEALS_KEY=KEY+'-meals';
 try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Number.isFinite(saved.serve)&&Array.isArray(saved.dishes))plan={...plan,...saved}}catch{}
+try{const stored=JSON.parse(localStorage.getItem(MEALS_KEY));if(Array.isArray(stored))meals=stored.filter(m=>m&&typeof m.name==='string'&&Array.isArray(m.dishes))}catch{}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(plan));$('saved').textContent='Saved on this device'}catch{$('saved').textContent='Could not save on this device'}}
 function notify(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2500)}
 const time=n=>new Date(n).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -232,17 +247,22 @@ function renderAlerts(){
  $('alerts').innerHTML=alert.join('')
 }
 function renderClock(){
- const now=Date.now(),delta=plan.serve-now;$('count-label').textContent=delta>=0?'TIME UNTIL SERVING':'SINCE SERVING TIME';$('countdown').textContent=duration(delta);$('serve-long').textContent=day(plan.serve)+' · '+time(plan.serve);
+ const now=Date.now(),{running,delta}=C.clockState(plan,now);
+ $('count-label').textContent=running?(delta>=0?'TIME UNTIL SERVING':'SINCE SERVING TIME'):'READY TO START';
+ $('countdown').textContent=running?duration(delta):'--:--:--';$('countdown').classList.toggle('idle',!running);
+ $('serve-long').textContent='Serve '+day(plan.serve)+' · '+time(plan.serve);
+ $('start-clock').hidden=running;$('clock-state').hidden=!running;$('stop-clock').hidden=!running;
+ if(running)$('clock-state').textContent='Started '+timeDay(plan.clockStarted);
  const total=plan.dishes.length,done=plan.dishes.filter(d=>d.finished).length,active=plan.dishes.filter(d=>d.started&&!d.finished).length;
  $('progress-bar').style.width=(total?done/total*100:0)+'%';$('progress-text').textContent=total?done+' of '+total+' checked / finished'+(active?' · '+active+' cooking':''):'No dishes yet';
  const pending=C.events(plan).filter(e=>!e.done&&!(e.key==='ready'&&!find(e.id)?.finished));
- const next=pending[0];const card=$('next-icon').closest('.next-card');card.classList.toggle('urgent',!!next&&next.at<=now);
- if(next){$('next-label').textContent=next.at<=now?'DUE NOW':'NEXT UP';$('next-title').textContent=next.label+' · '+next.dish;$('next-detail').textContent=timeDay(next.at)+' · '+(next.key==='start'?(next.duration?mins(next.duration)+' cooking':'Task'):next.key==='prep'?mins(next.duration)+' preparation':next.key==='oven'?mins(next.duration)+' preheat'+(next.temp?' · '+next.temp:''):next.key==='check'?(next.duration?'Then rest '+mins(next.duration):'Check it is ready'):'Rest period ends');$('next-time').textContent=next.at<=now?(now-next.at>=M?until(now-next.at)+' late':'Now'):until(next.at-now)}
+ const next=pending[0];const card=$('next-icon').closest('.next-card');card.classList.toggle('urgent',running&&!!next&&next.at<=now);
+ if(next){$('next-label').textContent=running?(next.at<=now?'DUE NOW':'NEXT UP'):'FIRST PLANNED TASK';$('next-title').textContent=next.label+' · '+next.dish;$('next-detail').textContent=timeDay(next.at)+' · '+(next.key==='start'?(next.duration?mins(next.duration)+' cooking':'Task'):next.key==='prep'?mins(next.duration)+' preparation':next.key==='oven'?mins(next.duration)+' preheat'+(next.temp?' · '+next.temp:''):next.key==='check'?(next.duration?'Then rest '+mins(next.duration):'Check it is ready'):'Rest period ends');$('next-time').textContent=running?(next.at<=now?(now-next.at>=M?until(now-next.at)+' late':'Now'):until(next.at-now)):timeDay(next.at)}
  else{$('next-label').textContent=total&&done===total?'ALL CHECKED':'NEXT UP';$('next-title').textContent=total?(done===total?'Ready for the table':'Add missing cook times'):'Add your dishes';$('next-detail').textContent=total?(done===total?'Check that resting food is ready and safe to serve.':'Set a cooking duration for each dish to include it.'):'Choose what you’re cooking to build your timeline.';$('next-time').textContent=''}
 }
 function empty(){return '<div class="empty"><h3>What are we cooking?</h3><p>Choose dishes one at a time, or load an editable Christmas lunch starter. Add the cooking times from your recipes or packaging.</p><div class="empty-actions"><button class="primary" data-pick>＋ Choose a dish</button><button data-christmas>Christmas starter menu</button></div></div>'}
 function eventHTML(e){
- const d=find(e.id),now=Date.now(),overdue=!e.done&&e.at<now,classes=['event',e.key,e.done?'finished':'',overdue?'overdue':''].join(' ');
+ const d=find(e.id),now=Date.now(),overdue=C.clockState(plan,now).running&&!e.done&&e.at<now,classes=['event',e.key,e.done?'finished':'',overdue?'overdue':''].join(' ');
  let info=e.key==='oven'?(d.temp||'Set required temperature')+' · '+mins(d.preheat)+' preheat':e.key==='prep'?mins(d.prep)+' prep':e.key==='start'?(d.cook?mins(d.cook)+' cook':'Task')+' · '+d.method+(d.temp?' · '+d.temp:(R.guide(d.name)?' · Guide: '+R.tempLabel(R.guide(d.name),plan.ovenMode):'')):e.key==='check'?(d.rest?'Check then rest '+mins(d.rest):'Check cooked / ready'):'Resting until '+timeDay(e.at);
  if(e.done)info='Completed '+timeDay(e.at);else if(overdue)info+=' · '+until(now-e.at)+' overdue';
  let actions='';
@@ -271,7 +291,7 @@ function renderDishes(){
  return '<article class="dish"><div class="dish-top"><div><h3>'+escape(d.name)+'</h3><div class="dish-desc">'+escape(d.method)+(d.temp?' · '+escape(d.temp):(R.guide(d.name)?' · Guide: '+escape(R.tempLabel(R.guide(d.name),plan.ovenMode)):''))+' · '+(s?mins(d.cook)+' cook':'Set time')+(d.rest?' · '+mins(d.rest)+' rest':'')+(d.meat?' · '+escape(d.meat.weight)+' '+escape(d.meat.unit):'')+'</div></div><span class="pill '+cls+'">'+status+'</span></div>'+(s?'<div class="dish-timing"><div><span>Start</span><b>'+escape(timeDay(s.start))+'</b></div><div><span>Check</span><b>'+escape(timeDay(s.check))+'</b></div><div><span>Ready</span><b>'+escape(timeDay(s.ready))+'</b></div></div>':'<div class="dish-timing">Enter cook duration</div>')+'<div class="dish-desc">'+escape(d.started?'Actual start recorded':shift)+(d.note?' · '+escape(d.note):'')+'</div><div class="dish-controls">'+buttons+'<button class="edit-button ghost" data-edit="'+d.id+'">Edit</button></div></article>'
  }).join('')+'</div>'
 }
-function render(){ $('dish-count').textContent=plan.dishes.length;renderClock();renderAlerts();renderTimeline();renderDishes() }
+function render(){ $('dish-count').textContent=plan.dishes.length;$('meals-count').textContent=meals.length;renderClock();renderAlerts();renderTimeline();renderDishes() }
 function update(){persist();render()}
 function addStarter(){
  if(plan.dishes.length&& !confirm('Add the starter dishes to your current menu?'))return;
@@ -323,7 +343,7 @@ document.addEventListener('click',e=>{
  switch(b.dataset.op){
  case 'oven':d.ovenDone=Date.now();break;
  case 'prep':d.prepDone=Date.now();break;
- case 'start':if(!C.validDish(d)||d.finished||d.started)return;d.started=Date.now();d.prepDone??=d.started;d.ovenDone??=d.started;notify('Started now; check time updated');break;
+ case 'start':if(!C.validDish(d)||d.finished||d.started)return;if(!Number.isFinite(plan.clockStarted))plan.clockStarted=Date.now();d.started=Date.now();d.prepDone??=d.started;d.ovenDone??=d.started;notify('Started now; check time updated');break;
  case 'finish':if(!d.started||d.finished)return; if(confirm('Have you checked that '+d.name+' is cooked and safe? Mark it checked / removed?')){d.finished=Date.now();notify(d.rest?'Rest countdown started':'Dish checked / finished')}else return;break;
  case 'extend':if(!d.started||d.finished)return;d.cook+=5;notify('Cooking time extended by 5 minutes');break;
  case 'earlier':if(d.started||!C.validDish(d))return;d.shift-=5;notify('Moved 5 minutes earlier');break;
@@ -335,7 +355,7 @@ document.addEventListener('click',e=>{
  }
  update()
 });
-$('reset-progress').onclick=()=>{if(confirm('Keep your dishes and durations, but clear all progress and manual timing shifts for the next roast?')){plan=C.clearProgress(plan);plan.serve=C.defaultServe();syncServe();update();notify('Ready for your next roast')}};
+$('reset-progress').onclick=()=>{if(confirm('Keep your dishes and durations, but clear all progress and manual timing shifts for the next roast?')){plan=C.clearProgress(plan);plan.serve=C.defaultServe();$('show-done').checked=false;syncServe();update();notify('Ready for your next roast')}};
 $('clear-plan').onclick=()=>{if(confirm('Clear the entire plan and start a new roast?')){plan=C.newPlan();syncServe();$('show-done').checked=false;update();notify('New plan ready')}};
 async function holdScreen(){if(!('wakeLock'in navigator)){notify('Your browser does not support keeping the screen on.');return}try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{$('wake').textContent='Keep screen on'});$('wake').textContent='Screen kept on'}catch{notify('Screen lock not available on this device');wantWake=false}}
 $('wake').onclick=async()=>{if(wakeLock&&!wakeLock.released){wantWake=false;await wakeLock.release();$('wake').textContent='Keep screen on'}else{wantWake=true;await holdScreen()}};
@@ -432,6 +452,32 @@ $('temp-open').onclick=()=>{
  $('temp-dialog').showModal();
 };
 
+function saveMeals(){try{localStorage.setItem(MEALS_KEY,JSON.stringify(meals));return true}catch{return false}}
+function renderMealLibrary(){
+ $('save-meal-button').disabled=!plan.dishes.length;
+ $('meals-count').textContent=meals.length;
+ $('meals-list').innerHTML=meals.length?meals.slice().sort((a,b)=>b.savedAt-a.savedAt).map(m=>'<article class="meal-library-row"><div><strong>'+escape(m.name)+'</strong><small>'+m.dishes.length+' dish'+(m.dishes.length===1?'':'es')+' · '+escape(m.dishes.slice(0,4).map(d=>d.name).join(', '))+(m.dishes.length>4?'…':'')+'</small></div><div class="meal-library-actions"><button type="button" class="primary" data-load-meal="'+escape(m.id)+'">Load</button><button type="button" class="ghost danger" data-delete-meal="'+escape(m.id)+'">Delete</button></div></article>').join(''):'<p class="meal-empty">No saved meals yet. Save your first menu above.</p>';
+}
+function openMeals(){ $('meal-template-name').value=plan.name||'';$('meals-message').textContent=plan.dishes.length?'':'Add dishes to the current plan before saving a meal.';renderMealLibrary();$('meals-dialog').showModal() }
+$('save-meal-open').onclick=openMeals;$('meals-open').onclick=openMeals;
+$('save-meal-form').onsubmit=e=>{
+ e.preventDefault();const name=$('meal-template-name').value.trim();
+ if(!name||!plan.dishes.length){$('meals-message').textContent='Add a meal name and at least one dish.';return}
+ const old=meals.find(m=>m.name.toLowerCase()===name.toLowerCase());
+ if(old&&!confirm('Replace the saved template "'+old.name+'"?'))return;
+ const previous=meals;const template=C.templateFromPlan(plan,name,Date.now(),old?.id);
+ meals=[...meals.filter(m=>m.id!==old?.id),template];
+ if(!saveMeals()){meals=previous;$('meals-message').textContent='Could not save the meal on this device.';return}
+ plan.name=name;$('plan-name').value=name;persist();render();renderMealLibrary();$('meals-message').textContent='Saved '+name+' for next time.';notify('Meal saved')
+};
+$('meals-list').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const id=b.dataset.loadMeal||b.dataset.deleteMeal,m=meals.find(x=>x.id===id);if(!m)return;
+ if(b.dataset.loadMeal){if(plan.dishes.length&&!confirm('Load "'+m.name+'"? This replaces the current plan, but keeps all saved meal templates.'))return;plan=C.planFromTemplate(m,plan.serve);syncServe();$('show-done').checked=false;$('meals-dialog').close();showView('timeline');update();notify('Loaded '+m.name+'; ready to start')}
+ else if(b.dataset.deleteMeal&&confirm('Delete saved meal "'+m.name+'"? Your current plan will not change.')){const previous=meals;meals=meals.filter(x=>x.id!==id);if(!saveMeals()){meals=previous;$('meals-message').textContent='Could not delete the meal on this device.';return}renderMealLibrary();$('meals-message').textContent='Saved meal deleted.'}
+};
+$('start-clock').onclick=()=>{if(!Number.isFinite(plan.clockStarted)){plan.clockStarted=Date.now();update();notify('Cooking countdown started')}};
+$('stop-clock').onclick=()=>{plan.clockStarted=null;update();notify('Clock reset; dish progress is unchanged')};
 syncServe();render();
 setInterval(renderClock,1000);setInterval(()=>{if(!document.hidden&&!$('edit-dialog').open&&!$('picker-dialog').open){renderAlerts();renderTimeline();renderDishes()}},15000);
 
