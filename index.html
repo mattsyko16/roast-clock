@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0d1018"><meta name="description" content="Plan your roast dinner backwards from serving time, then cook with a live timeline."><title>Roast Clock • Cooking planner</title><style>:root{color-scheme:light;--green:#173b32;--green2:#255446;--ink:#18342d;--muted:#65766f;--paper:#f4f5ef;--line:#dce4dc;--white:#fff;--orange:#a54a12;--red:#9d3228;--shadow:0 8px 25px #18342d0b;font:16px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.4}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;font-weight:700;border-radius:11px;min-height:44px;padding:10px 14px;background:#e7eee8;touch-action:manipulation}button:hover{filter:brightness(.97)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d2a63c;outline-offset:3px}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--green);color:white;box-shadow:0 3px 7px #163c3320}button.ghost{background:transparent;border:1px solid var(--line);font-size:.9rem}button.light{color:white;border-color:#80a096}button.danger{color:var(--red)}button.full{width:100%}input,select{width:100%;background:white;border:1px solid #ccd9cf;padding:11px 12px;border-radius:10px;min-height:46px;min-width:0;color:var(--ink)}input[type=checkbox]{width:21px;height:21px;min-height:unset;accent-color:var(--green)}label{font-size:.9rem;font-weight:700;display:grid;gap:5px}header{background:var(--green);color:white;padding:14px 20px}.header-inner{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#ffffff18;color:#f9d995}.brand strong{display:block;font-size:1.18rem;letter-spacing:-.035em}.brand small{display:block;color:#c6d9cf;font-size:.78rem}.light{white-space:nowrap}main{max-width:1080px;margin:auto;padding:20px 20px 36px}.hero{background:var(--green);color:white;border-radius:24px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px;box-shadow:var(--shadow);align-items:center}.eyebrow{font-size:.73rem;letter-spacing:.13em;font-weight:850;color:var(--muted);text-transform:uppercase}.hero .eyebrow{color:#bcd6c8}.meal-name{font-size:2rem;font-weight:825;background:transparent;color:white;padding:2px 0;border:0;letter-spacing:-.055em;min-height:44px;max-width:100%}.meal-name:focus{background:#ffffff11}.serve-fields{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin:9px 0}.serve-fields label{color:#d8e9df}.serve-fields input{background:#244e41;border-color:#538070;color:white;color-scheme:dark;padding:8px 10px}.serve-shortcuts{display:flex;gap:8px}.serve-shortcuts button{background:#ffffff16;color:white;border:1px solid #ffffff2a;min-height:38px;font-size:.85rem;padding:5px 13px}.clock-panel{padding-left:25px;border-left:1px solid #ffffff24}.countdown{font-variant-numeric:tabular-nums;font-size:clamp(2.5rem,5.9vw,4.7rem);font-weight:850;letter-spacing:-.065em;line-height:1.05;margin:7px 0;color:#ffe3a4}.clock-panel #serve-long{color:#d6e5dc}.progress-track{margin:20px 0 6px; height:8px;background:#ffffff22;border-radius:10px;overflow:hidden}.progress-track>div{height:100%;width:0;background:#f6d584;border-radius:8px;transition:width .3s}.progress-text{font-size:.86rem;color:#d2e2d9}.next-card{display:flex;align-items:center;gap:15px;background:white;border-radius:17px;border:1px solid var(--line);padding:15px 18px;margin:15px 0;box-shadow:var(--shadow)}.next-icon{background:#e7eee8;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.65rem;flex-shrink:0}.next-card h2{font-size:1.2rem;margin:1px 0 2px}.next-card #next-detail{font-size:.9rem;color:var(--muted)}.next-card #next-time{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.1rem}.next-card.urgent{background:#fff5e5;border-color:#e4b77e}.next-card.urgent .next-icon{background:#ffe1b5;color:var(--orange)}.alerts{display:grid;gap:8px}.alert{border-left:4px solid #b97921;background:#fff1d8;padding:11px 14px;border-radius:8px;font-size:.91rem;margin-bottom:4px;color:#74450f}.alert button{margin-top:7px;min-height:36px}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 11px}.tabs{display:flex;background:#e4ebe3;border-radius:13px;gap:3px;padding:4px}.tabs button{background:transparent;font-weight:750;padding:8px 18px;min-height:40px;color:#65766f}.tabs button.active{background:white;color:var(--green);box-shadow:0 1px 5px #0000000c}.tabs span{font-size:.8rem;border-radius:20px;background:#e7eee8;padding:1px 6px;margin-left:3px}.view-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:20px 0 12px}.view-head h2{font-size:1.25rem;margin:0;letter-spacing:-.025em}.view-head p{font-size:.9rem;color:var(--muted);margin:4px 0 0}.check{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:.84rem}.empty{text-align:center;padding:36px 25px;border:1px dashed #b8c9bb;border-radius:16px;background:#f9fbf7}.empty h3{font-size:1.35rem;margin:5px 0}.empty p{color:var(--muted);max-width:460px;margin:8px auto 16px}.empty-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.time-group{display:grid;grid-template-columns:101px minmax(0,1fr);gap:12px;margin:12px 0;align-items:start}.time-stamp{padding-top:13px;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums}.time-stamp small{display:block;font-size:.75rem;color:var(--muted);font-weight:600}.event-list{display:grid;gap:7px}.event{border:1px solid var(--line);border-left:4px solid #89a69a;background:white;border-radius:12px;padding:13px 14px;display:flex;align-items:center;gap:12px;min-width:0}.event.start{border-left-color:#3c785d}.event.check{border-left-color:#ba7d2b}.event.ready{border-left-color:#9aaea0}.event.overdue{border-left-color:#c86932;background:#fff9ed}.event.finished{opacity:.65}.event-content{min-width:0;flex:1}.event-name{font-weight:800;font-size:1.02rem;overflow-wrap:anywhere}.event-action{color:var(--muted);font-size:.88rem;font-weight:650;margin-bottom:2px}.event-meta{color:var(--muted);font-size:.8rem;margin-top:3px;overflow-wrap:anywhere}.event-actions{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:flex-end}.action{font-size:.82rem;padding:8px 10px;min-height:40px;background:#e8efe8;color:#214b37}.action.start-action{background:#215e44;color:white}.action.check-action{background:#fff0d4;color:#814c0b}.action.ghost{min-height:40px;font-size:.83rem;padding:7px 9px}.serve-event{background:var(--green);color:white;border-color:var(--green);border-left-color:#f7d587}.serve-event .event-action,.serve-event .event-meta{color:#c9e0d1}.dish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dish{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0}.dish-top{display:flex;gap:10px;align-items:start;justify-content:space-between}.dish h3{font-size:1.15rem;margin:0;overflow-wrap:anywhere}.dish-desc{color:var(--muted);font-size:.86rem;margin:4px 0}.pill{border-radius:7px;background:#e5eee5;font-weight:700;font-size:.75rem;padding:4px 7px;white-space:nowrap}.pill.warn{background:#fff0d4;color:#814c0b}.pill.cooking{background:#e7f3ff;color:#1b5d8a}.dish-timing{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f3f6f1;border-radius:10px;padding:10px;margin:12px 0}.dish-timing span{color:var(--muted);font-size:.73rem;display:block}.dish-timing b{font-size:1.05rem;font-variant-numeric:tabular-nums;display:block}.dish-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.dish-controls button{font-size:.83rem;padding:7px 10px;min-height:39px}.dish-controls .edit-button{margin-left:auto}.guide{border:1px solid var(--line);border-radius:12px;margin-top:25px;background:white;padding:14px 16px;color:var(--muted);font-size:.9rem}.guide summary{font-weight:800;color:var(--ink);cursor:pointer}.guide a{color:#175f41}.guide ol{padding-left:22px}.guide p{margin-bottom:0}footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px}footer span{margin-left:auto;font-size:.82rem;color:var(--muted)}dialog{border:0;padding:0;max-width:min(560px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 30px);border-radius:20px;box-shadow:0 20px 70px #172f2d55;color:var(--ink);background:white}dialog::backdrop{background:#09271fb0}dialog[open]{display:flex;flex-direction:column}.dialog-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-shrink:0}.dialog-head h2{font-size:1.4rem;margin:3px 0 0}.icon-button{width:42px;height:42px;min-height:42px;font-size:1.5rem;padding:0}.dialog-body{padding:17px 20px;overflow:auto;min-height:0}.search-label{margin-bottom:12px}.preset-group{margin:18px 0 5px;color:var(--muted);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800}.preset-row{display:flex;width:100%;align-items:center;justify-content:space-between;background:#f1f5ef;margin:5px 0;text-align:left;font-weight:750;gap:8px;padding:12px}.preset-row small{font-size:.82rem;color:var(--muted);font-weight:600;white-space:nowrap}.form-body{display:grid;gap:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.hint{margin:0;color:var(--muted);font-size:.83rem}.inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.inline button{font-size:.8rem;min-height:34px;padding:6px 10px}.form-preview{background:#eaf2e9;border-radius:10px;padding:12px;font-weight:700;font-size:.9rem}.dialog-actions{padding:13px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;flex-shrink:0}#dish-form{display:flex;flex-direction:column;min-height:0;max-height:calc(100dvh - 30px)}#edit-error{font-size:.9rem;color:var(--red)}.toast{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--green);color:white;box-shadow:0 6px 30px #0004;padding:12px 18px;border-radius:12px;z-index:10;width:max-content;max-width:90vw;font-weight:650} [hidden]{display:none!important}
+@media(max-width:650px){header{padding:12px 13px}.brand small{display:none}.header-inner .light{font-size:.8rem;padding:8px 10px}.brand-mark{width:36px;height:36px}.brand strong{font-size:1.08rem}main{padding:13px 12px 28px}.hero{grid-template-columns:1fr;padding:18px;gap:16px;border-radius:18px}.meal-name{font-size:1.75rem}.clock-panel{padding-left:0;padding-top:15px;border-left:0;border-top:1px solid #ffffff24}.clock-panel .countdown{font-size:3rem}.progress-track{margin:12px 0 5px}.next-card{padding:12px;gap:9px}.next-icon{width:36px;height:36px;font-size:1.3rem}.next-card h2{font-size:1.04rem}.next-card #next-detail{font-size:.8rem}.next-card #next-time{font-size:.9rem}.controls{gap:7px}.tabs button{padding:8px 12px;font-size:.9rem}.controls>.primary{font-size:.9rem;padding:10px 12px}.view-head p{font-size:.82rem}.time-group{grid-template-columns:60px minmax(0,1fr);gap:8px;margin:9px 0}.time-stamp{font-size:1rem;line-height:1.2}.time-stamp small{font-size:.7rem;margin-top:3px}.event{padding:10px;gap:6px;flex-wrap:wrap}.event-content{min-width:120px}.event-name{font-size:.96rem}.event-actions{width:100%;justify-content:flex-start}.event-actions button{min-height:40px}.event-meta{font-size:.77rem}.dish-grid{grid-template-columns:1fr}.dish-controls .edit-button{margin-left:0}footer span{margin:0;width:100%}.form-grid.three label{font-size:.8rem}.dialog-head,.dialog-actions,.dialog-body{padding-left:15px;padding-right:15px}}
+
+/* DACC Race Engineer-inspired dark timing-board palette */
+:root{color-scheme:dark;--green:#315ecf;--green2:#4777e8;--ink:#f4f6fb;--muted:#9aa6ba;--paper:#090c11;--line:#2b3445;--white:#141922;--orange:#ffb761;--red:#ff917e;--shadow:0 7px 22px #0005}
+body{background:linear-gradient(180deg,#090c11,#10151e);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#10151e;border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px}
+.brand-mark{background:#1b2b47;color:#9ebaff;border:1px solid #344d78;border-radius:8px}.brand strong{font-weight:850;letter-spacing:.045em;text-transform:uppercase}.brand small{color:#9aa6ba}
+main,.header-inner{max-width:1240px}.hero{background:linear-gradient(115deg,#1a2230,#151b25);border:1px solid #334055;border-radius:15px;position:relative;overflow:hidden;box-shadow:0 8px 28px #0005}.hero:before{content:"";position:absolute;top:16%;bottom:16%;left:0;width:4px;background:linear-gradient(#7ea7ff,#a880ff)}
+.hero .eyebrow,.eyebrow{color:#a9b8d0}.clock-panel{border-color:#3a4558}.countdown{color:#a8c2ff;letter-spacing:-.045em}.clock-panel #serve-long,.progress-text{color:#b1bdd0}.progress-track{background:#2b3445}.progress-track>div{background:linear-gradient(90deg,#527ef4,#a880ff)}
+input,select{background:#10151e;border-color:#344055;color:#f4f6fb}select{color-scheme:dark}.serve-fields input{background:#10151e;border-color:#3a465b;color:#f4f6fb}.serve-fields label{color:#b8c4d6}.serve-shortcuts button{background:#202a3b;border-color:#3a465b}.meal-name{font-weight:850;letter-spacing:-.035em}.meal-name:focus{background:#1e293b}
+button{color:#d8e1f3;background:#202a3b;border:1px solid #344055;border-radius:8px}button.ghost{background:#1b2330;border-color:#344055;color:#d7dfef}button.ghost.danger{color:#ff9b91}button.light{color:#d7e5ff;border-color:#3d4c64}button.primary{background:#315ecf;border-color:#4777e8;color:#f4f6fb}.tabs{background:#141922;border:1px solid var(--line);border-radius:9px}.tabs button{border:0;border-radius:6px;color:#aab5c6}.tabs button.active{background:#315ecf;color:#fff}.tabs span{background:#34466a;color:#e2e9fa}
+.next-card,.dish,.event,.guide{background:#141922;border-color:var(--line);color:#f4f6fb;border-radius:12px;box-shadow:var(--shadow)}.next-icon{background:#1b2b47;color:#9bbaff}.next-card.urgent{background:#30251c;border-color:#855d34}.next-card.urgent .next-icon{background:#624725;color:#ffd29b}.next-card #next-detail{color:#aab5c6}
+.alert{background:#2e241b;border-left-color:#c78b48;color:#ffcf90}.alert button{color:#ffcf90;border-color:#745333}.empty{background:#141922;border-color:#344055}.time-stamp{color:#d8e5ff}.event{border-left-color:#536883}.event.start{border-left-color:#7ea7ff}.event.check{border-left-color:#e6ad63}.event.ready{border-left-color:#9e8de9}.event.overdue{background:#33251e;border-left-color:#ffad6b}.event-action,.event-meta,.dish-desc{color:#aab5c6}.serve-event{background:linear-gradient(110deg,#243b68,#24304f);border-left-color:#9ebaff;border-color:#405c92}.serve-event .event-action,.serve-event .event-meta{color:#ccd8f6}.action{background:#1b2b47;color:#c8d7fc;border-color:#344d78}.action.start-action{background:#315ecf;border-color:#4777e8;color:#fff}.action.check-action{background:#473522;border-color:#725432;color:#ffd18b}.dish-timing{background:#10151e;border:1px solid #2b3445}.dish-timing b{color:#afc8ff;font-variant-numeric:tabular-nums}.pill{background:#1b2b47;color:#c6d7fc}.pill.warn{background:#493321;color:#ffd19b}.pill.cooking{background:#243b68;color:#c6d7fc}
+dialog{background:#141922;color:#f4f6fb;border:1px solid #344055;border-radius:13px;box-shadow:0 16px 60px #0009}dialog::backdrop{background:#070a12d9}.dialog-head,.dialog-actions{border-color:#2b3445}.preset-row{background:#1a2130}.form-preview{background:#1b2b47;border:1px solid #344d78;color:#cfdbf8}.toast{background:#243b68;border:1px solid #4777e8}.guide a,.reference-card a,.hint a,.calc-result a,.temp-table a{color:#9dbdff}.quick-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}.tool-tile{display:flex;align-items:center;text-align:left;gap:12px;padding:11px 13px;background:#141922;border:1px solid #344055;min-width:0}.tool-tile strong,.tool-tile small{display:block}.tool-tile strong{font-size:1rem}.tool-tile small{font-size:.77rem;color:#aab5c6;margin-top:2px;font-weight:500}.tool-symbol{font-size:1.25rem;font-variant-numeric:tabular-nums;display:grid;place-items:center;background:#1b2b47;color:#a6c0ff;border:1px solid #344d78;border-radius:7px;width:40px;height:40px;flex-shrink:0}.tool-inline{background:#1b2b47;border-color:#344d78;color:#cfdbf8;text-align:center;font-size:.9rem}.calc-result{background:#10151e;border:1px solid #344055;border-radius:10px;padding:12px;color:#aab5c6}.calc-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 8px}.calc-stat{border:1px solid #344d78;border-radius:8px;background:#1b2b47;padding:9px}.calc-stat span{display:block;font-size:.73rem;color:#b7c6e4;font-weight:650}.calc-stat strong{display:block;font-size:1.45rem;font-variant-numeric:tabular-nums;color:#d8e5ff}.calc-result p{font-size:.86rem;margin:7px 0}.temperature-line{font-weight:700;color:#e1e9f8}.reference-card{border:1px solid #344055;border-radius:8px;padding:13px;margin-top:12px;background:#10151e}.reference-card p{font-size:.86rem;color:#b7c4d9}.table-wrap{overflow:auto}.temp-table{width:100%;border-collapse:collapse;margin-top:10px}.temp-table th,.temp-table td{text-align:left;padding:9px 7px;border-bottom:1px solid #2b3445;font-size:.85rem}.temp-table th{color:#aab5c6;background:#171d27;white-space:nowrap}.temp-table td:nth-child(n+2){white-space:nowrap;font-weight:800;color:#afc8ff}.temp-tip{background:#10151e;border:1px solid #344055;border-radius:8px;padding:10px;font-size:.83rem;color:#c0cde2}.temp-tip button{font-size:.8rem;min-height:35px;padding:6px 9px;margin-top:6px}.intact-check{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:.83rem;color:#f8d4a5}.intact-check input{flex-shrink:0}
+@media(max-width:650px){.quick-tools{gap:7px}.tool-tile{padding:9px;gap:6px;align-items:flex-start}.tool-symbol{width:30px;height:30px;font-size:.95rem}.tool-tile strong{font-size:.86rem}.tool-tile small{font-size:.71rem}.hero{border-radius:11px}.event,.dish{border-radius:9px}.calc-stat strong{font-size:1.2rem}}
+.inline-meat{display:grid;gap:9px;padding:12px;border:1px solid #344d78;background:#101826;border-radius:10px}.inline-meat .eyebrow{color:#a8c2ff}.event.oven{border-left-color:#c9a4ff}.event.oven .event-action{color:#d9c4fb}.event.oven .action{background:#302545;color:#e8dcff;border-color:#584476}
+
+/* Version 2.1 — DACC timing-board treatment. Inline to avoid cached styling. */
+:root{--accent:#7ea7ff;--panel:#141922;--panel2:#1a2130;--edge:#2b3445;--muted:#9aa6ba;--ink:#f4f6fb;--paper:#090c11;color-scheme:dark}
+html,body{background:#090c11}
+body{background:linear-gradient(180deg,#090c11,#10151e);color:#f4f6fb}
+header{background:#141922;border-color:#2b3445}
+.brand strong{font:italic 900 26px/1 "Arial Black","Segoe UI",Arial,sans-serif;letter-spacing:-.045em}
+.brand small{font-size:11px;letter-spacing:.12em;color:#aab5c6;text-transform:uppercase;font-weight:650}
+.brand-mark{color:#7ea7ff;background:#1b2b47;border-color:#344d78}
+.version-tag{font-size:.68rem;letter-spacing:.06em;padding:4px 7px;border:1px solid #344d78;background:#1b2b47;color:#cadcff;border-radius:5px;white-space:nowrap;align-self:center}
+.hero{border-color:#2b3445;background:linear-gradient(108deg,#1a2230,#151b25)}
+.meal-name{font:800 clamp(32px,4.5vw,54px)/1.12 "Segoe UI",Arial,sans-serif;letter-spacing:-.045em}
+.hero:before{background:linear-gradient(180deg,#7ea7ff,#a880ff)}
+.next-card,.dish,.event,.guide,.tool-tile{border-color:#2b3445;background:#141922}
+.event.overdue{background:#33251e;border-left-color:#ffad6b}
+.serve-event{background:#1b2b47;border-color:#344d78;border-left-color:#7ea7ff}
+.next-card.urgent{background:#30251c;border-color:#855d34}
+.countdown{color:#b1c8ff}
+.board-heading{border:1px solid #2b3445;border-radius:10px 10px 0 0;background:#171d27;display:grid;grid-template-columns:101px 1fr auto;gap:12px;padding:11px 14px;color:#aab5c6;font:700 11px/1.2 "Segoe UI",sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-top:8px}
+#timeline .time-group{margin:0;gap:12px;padding:9px 14px 9px 0;border-bottom:1px solid #252d3b;background:#10151e}
+#timeline .time-stamp{padding-left:14px;color:#d8e5ff}
+#timeline .event{box-shadow:none}
+#timeline .event-list{gap:6px}
+@media(max-width:650px){.brand strong{font-size:20px}.version-tag{font-size:.64rem}.brand small{display:block;font-size:9px}.header-inner{gap:6px}.brand{gap:6px}.version-tag{display:none}.meal-name{font-size:32px}.board-heading{grid-template-columns:60px minmax(0,1fr);gap:8px;padding:9px 9px}.board-heading span:last-child{display:none}#timeline .time-group{padding:7px 5px 7px 0;gap:8px}#timeline .time-stamp{padding-left:5px}}
+</style></head>
+<body>
+<header><div class="header-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="11" stroke="currentColor" stroke-width="2"/><path d="M16 9v8l5 3M12 3h8M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><strong>Roast Clock</strong><small>V2.1 · Cooking dashboard</small></div></div><span class="version-tag">DACC DARK · V2.1</span><button id="wake" class="ghost light" type="button">Keep screen on</button></div></header>
+<main>
+<section class="hero"><div class="plan"><label for="plan-name" class="eyebrow">YOUR MEAL</label><input id="plan-name" class="meal-name" value="Roast dinner" maxlength="60" aria-label="Meal name"><div class="serve-fields"><label>Serve date<input id="serve-date" type="date" required></label><label>Serve time<input id="serve-time" type="time" required></label></div><div class="serve-shortcuts"><button type="button" data-serve="-15">−15 min</button><button type="button" data-serve="15">+15 min</button></div></div><div class="clock-panel"><div class="eyebrow" id="count-label">TIME UNTIL SERVING</div><div id="countdown" class="countdown">--:--:--</div><span id="serve-long"></span><div class="progress-track"><div id="progress-bar"></div></div><div id="progress-text" class="progress-text">No dishes yet</div></div></section>
+<section class="next-card" aria-live="off"><div class="next-icon" id="next-icon" aria-hidden="true">◷</div><div><div class="eyebrow" id="next-label">NEXT UP</div><h2 id="next-title">Add your dishes</h2><div id="next-detail">Choose what you're cooking to build your timeline.</div></div><strong id="next-time"></strong></section>
+<div id="alerts" class="alerts" aria-live="polite"></div>
+<div class="quick-tools"><button id="meat-open" class="tool-tile" type="button"><span class="tool-symbol">∑</span><span><strong>Meat calculator</strong><small>Weight, cooking time &amp; oven settings</small></span></button><button id="temp-open" class="tool-tile" type="button"><span class="tool-symbol">°C</span><span><strong>Temperature guide</strong><small>Fan &amp; conventional</small></span></button></div><div class="controls"><nav class="tabs" aria-label="Planner views"><button id="tab-timeline" class="active" type="button" aria-selected="true">Timeline</button><button id="tab-dishes" type="button" aria-selected="false">Dishes <span id="dish-count">0</span></button></nav><button id="add" type="button" class="primary">＋ Add dish</button></div>
+<section id="timeline-view" class="view"><div class="view-head"><div><h2>Cooking order</h2><p>Starts and checks, earliest first.</p></div><label class="check"><input type="checkbox" id="show-done"> Show done</label></div><div class="board-heading" aria-hidden="true"><span>Time</span><span>Cooking task / dish</span><span>Controls</span></div><div id="timeline"></div></section>
+<section id="dishes-view" class="view" hidden><div class="view-head"><div><h2>What's cooking?</h2><p>Change timings or move dishes without losing your plan.</p></div></div><div id="dishes"></div></section>
+<details class="guide"><summary>How to use Roast Clock</summary><ol><li>Choose your serving date and time.</li><li>Add dishes; check cook, prep and rest times against the packaging or recipe.</li><li>Use the timeline to prep, start and check each dish. Starting late or early adjusts its own check time.</li><li>Shift a dish by 5 minutes or set a precise start; the other dishes remain where they were. Change serving time to shift all unstarted dishes.</li></ol><p>Timeline entries are planning estimates, not proof food is cooked. The meat calculator assumes fresh or completely thawed, unstuffed meat; the package or cut-specific recipe always takes priority. Preheat the oven before cooking. Use your pack/recipe and a clean thermometer. For poultry the FSA recommends checking the thickest part reaches 70°C for 2 minutes or 75°C for 30 seconds. <a href="https://www.food.gov.uk/safety-hygiene/cooking-your-food" target="_blank" rel="noopener noreferrer">Food Standards Agency cooking guidance</a>.</p><p>For holding food hot use appropriate safe temperature control. The countdown is visual, not a background alarm; keep the app open while cooking. Your plan is saved on this browser only.</p></details>
+<footer><button id="reset-progress" type="button" class="ghost">Reuse dishes / reset progress</button><button id="clear-plan" type="button" class="ghost danger">Clear plan</button><span id="saved">Saved on this device</span></footer>
+</main>
+<dialog id="picker-dialog"><div class="dialog-head"><div><div class="eyebrow">BUILD YOUR MENU</div><h2>Add a dish</h2></div><button class="icon-button" data-close="picker-dialog" type="button" aria-label="Close">×</button></div><div class="dialog-body"><label class="search-label">Find a dish<input type="search" id="preset-search" placeholder="Search turkey, potatoes, gravy…"></label><button id="custom" class="primary full">＋ Custom dish or task</button><div id="preset-list"></div></div></dialog>
+<dialog id="edit-dialog"><form id="dish-form"><div class="dialog-head"><div><div class="eyebrow" id="edit-kicker">DISH DETAILS</div><h2 id="edit-title">Add dish</h2></div><button type="button" class="icon-button" data-close="edit-dialog" aria-label="Close">×</button></div><div class="dialog-body form-body"><label>Dish name<input id="dish-name" required maxlength="80" placeholder="e.g. Roast potatoes"></label><div id="inline-meat" class="inline-meat" hidden><div class="eyebrow">MEAT WEIGHT / AUTO ESTIMATE</div><label>Meat / cut<select id="inline-type"></select></label><div class="form-grid"><label>Weight<input id="inline-weight" type="number" min="0.1" max="20000" step="0.01" inputmode="decimal" placeholder="e.g. 2.5"></label><label>Unit<select id="inline-unit"><option value="kg">kg</option><option value="g">grams</option><option value="lb">lb</option></select></label></div><div class="form-grid"><label>Oven type<select id="inline-oven"><option value="fan">Fan-assisted</option><option value="conventional">Conventional</option></select></label><label id="inline-done-label" hidden>Doneness<select id="inline-done"></select></label></div><label id="inline-intact-label" class="intact-check" hidden><input id="inline-intact" type="checkbox"> Intact, unrolled, unstuffed whole cut; outer surfaces fully cooked.</label><div id="inline-result" class="hint" aria-live="polite">Enter weight to fill cook, prep, rest and oven-on timings. Edit any of them below.</div></div><div class="form-grid three"><label>Prep (min)<input id="dish-prep" type="number" min="0" max="1440" step="1" value="0" required></label><label>Cook (min)<input id="dish-cook" type="number" min="0" max="1440" step="1" required placeholder="Enter"></label><label>Rest (min)<input id="dish-rest" type="number" min="0" max="1440" step="1" value="0" required></label></div><button type="button" id="dish-calc" class="tool-inline">Calculate meat cooking time by weight</button><label id="preheat-label">Oven on before cooking (min)<input id="dish-preheat" type="number" min="0" max="240" step="1" value="0" required></label><p class="hint">Set 0 to omit the oven-on step. Wait for the oven to reach the set temperature before cooking; adjust lead time as needed.</p><p class="hint" id="cook-hint">Check your recipe or pack; planning times are editable.</p><div class="form-grid"><label>Equipment<select id="dish-method"><option>Oven</option><option>Hob</option><option>Air fryer</option><option>Microwave</option><option>Grill</option><option>Other / prep</option></select></label><label>Temperature / setting<input id="dish-temp" placeholder="e.g. 180°C fan" maxlength="40"></label></div><div id="dish-temp-guide" class="temp-tip" hidden></div><label>Notes<input id="dish-note" placeholder="Weight, recipe, when to turn…" maxlength="240"></label><div id="start-box"><label>Move cooking start (optional)<input id="dish-start" type="datetime-local"></label><div class="inline"><button id="auto-start" type="button" class="ghost">Use automatic timing</button><span id="auto-preview" class="hint"></span></div></div><div class="form-preview" id="form-preview"></div><div id="edit-error" role="alert"></div></div><div class="dialog-actions"><button type="button" id="remove-dish" class="ghost danger" hidden>Remove</button><button type="submit" class="primary" id="save-dish">Add to plan</button></div></form></dialog>
+<dialog id="meat-dialog">
+ <div class="dialog-head"><div><div class="eyebrow">ROAST ENGINEER / CALCULATOR</div><h2>Meat cooking time</h2></div><button type="button" class="icon-button" data-close="meat-dialog" aria-label="Close">×</button></div>
+ <div class="dialog-body form-body">
+ <p class="hint">Estimate for fully thawed, unstuffed meat in a preheated oven. Always use the packaging if it gives different instructions.</p>
+ <label>Meat / cut<select id="meat-type"></select></label>
+ <div class="form-grid"><label>Weight<input id="meat-weight" type="number" min="0.1" max="20000" step="0.01" inputmode="decimal" placeholder="e.g. 2.5"></label><label>Unit<select id="meat-unit"><option value="kg">kg</option><option value="g">grams</option><option value="lb">lb</option></select></label></div>
+ <div class="form-grid"><label>Your oven<select id="meat-oven"><option value="fan">Fan-assisted</option><option value="conventional">Conventional</option></select></label><label id="doneness-label" hidden>Doneness<select id="meat-doneness"></select></label></div>
+ <label id="intact-label" class="intact-check" hidden><input type="checkbox" id="meat-intact"> This is an intact, unrolled and unstuffed whole cut. I will cook all outer surfaces thoroughly.</label>
+ <div id="meat-result" class="calc-result" aria-live="polite">Enter the weight to calculate.</div>
+ <label id="calc-rest-label">Rest time (mins)<input id="meat-rest" type="number" min="0" max="240" step="1" value="30"></label>
+ <div id="meat-plan" class="form-preview" hidden></div>
+ <p class="hint">Check with a clean thermometer; calculated minutes alone do not confirm safety. <a href="https://www.food.gov.uk/safety-hygiene/cooking-your-food" target="_blank" rel="noopener">FSA safe cooking guidance</a>.</p>
+ </div><div class="dialog-actions"><button type="button" class="primary" id="meat-apply" disabled>Use in new dish</button></div>
+</dialog>
+<dialog id="temp-dialog"><div class="dialog-head"><div><div class="eyebrow">REFERENCE / OVEN</div><h2>Temperature guide</h2></div><button type="button" class="icon-button" data-close="temp-dialog" aria-label="Close">×</button></div><div class="dialog-body">
+<p class="hint">Typical conventional and fan temperatures in °C. Package/recipe instructions take priority; check that food is cooked safely.</p>
+<div class="table-wrap"><table class="temp-table"><thead><tr><th>Dish</th><th>Fan</th><th>Conventional</th></tr></thead><tbody id="temp-rows"></tbody></table></div>
+<div class="reference-card"><strong>Meat probe guidance</strong><p>Poultry, sausages, pork and other foods requiring thorough cooking: check the thickest part reaches 70°C for 2 minutes or 75°C for 30 seconds. Don't use a timer as proof of safety. Intact beef and lamb can be pink only when the outside is fully cooked; rolled, stuffed and minced meat must be cooked through.</p><a href="https://www.gov.uk/government/publications/christmas-food-hygiene/christmas-food-hygiene" target="_blank" rel="noopener">FSA festive food safety</a></div>
+</div></dialog>
+<div id="toast" role="status" class="toast" hidden></div>
+<script>
+'use strict';
+(function(root,factory){const api=factory(); if(typeof module==='object'&&module.exports)module.exports=api;else root.RoastCore=api})(typeof globalThis!=='undefined'?globalThis:this,()=>{
+const M=60000;
+const presets=[
+ {name:'Whole turkey',group:'Mains',cook:null,prep:10,rest:30,method:'Oven',temp:'',note:'Enter the weight or pack cooking time. Check thoroughly cooked before resting.'},
+ {name:'Turkey crown',group:'Mains',cook:null,prep:10,rest:30,method:'Oven',temp:'',note:'Enter the weight or pack cooking time. Check thoroughly cooked before resting.'},
+ {name:'Roast chicken',group:'Mains',cook:null,prep:10,rest:30,method:'Oven',temp:'',note:'Enter recipe or pack cooking time for the weight. Check thoroughly cooked.'},
+ {name:'Roast duck',group:'Mains',cook:null,prep:10,rest:30,method:'Oven',temp:'',note:'Use the meat-weight guide or pack instructions.'},
+ {name:'Roast goose',group:'Mains',cook:null,prep:10,rest:30,method:'Oven',temp:'',note:'Use the meat-weight guide or pack instructions.'},
+ {name:'Roast beef',group:'Mains',cook:null,prep:10,rest:30,method:'Oven',temp:'',note:'Enter the cooking time for the cut, weight and recipe.'},
+ {name:'Roast pork',group:'Mains',cook:null,prep:10,rest:30,method:'Oven',temp:'',note:'Enter the cooking time for the cut, weight and recipe.'},
+ {name:'Roast lamb',group:'Mains',cook:null,prep:10,rest:30,method:'Oven',temp:'',note:'Enter the cooking time for the cut, weight and recipe.'},
+ {name:'Gammon / ham',group:'Mains',cook:null,prep:10,rest:30,method:'Oven',temp:'',note:'Enter pack or recipe time; depends on whether raw or pre-cooked.'},
+ {name:'Vegetarian main (check ingredients)',group:'Mains',cook:null,prep:10,rest:5,method:'Oven',temp:'',note:'Check ingredients for allergens and use pack or recipe timing.'},
+ {name:'Roast potatoes',group:'Sides',cook:60,prep:20,rest:0,method:'Oven',temp:'',note:'Allow prep time for peeling and parboiling; adjust for your recipe.'},
+ {name:'Roast parsnips',group:'Sides',cook:40,prep:10,rest:0,method:'Oven',temp:'',note:'Adjust for size and recipe.'},
+ {name:'Roast carrots',group:'Sides',cook:35,prep:10,rest:0,method:'Oven',temp:'',note:'Adjust for size and recipe.'},
+ {name:'Pigs in blankets',group:'Sides',cook:30,prep:5,rest:0,method:'Oven',temp:'',note:'Check pack time and that sausages are thoroughly cooked.'},
+ {name:'Stuffing',group:'Sides',cook:30,prep:10,rest:0,method:'Oven',temp:'',note:'Cook separately; check pack or recipe.'},
+ {name:'Yorkshire puddings',group:'Sides',cook:25,prep:10,rest:0,method:'Oven',temp:'',note:'Use your recipe or frozen pack instructions.'},
+ {name:'Cauliflower cheese',group:'Sides',cook:35,prep:15,rest:0,method:'Oven',temp:'',note:'Allow for sauce and cauliflower preparation.'},
+ {name:'Brussels sprouts',group:'Vegetables',cook:8,prep:10,rest:0,method:'Hob',temp:'',note:'Adjust to your preferred cooking method.'},
+ {name:'Boiled carrots',group:'Vegetables',cook:12,prep:5,rest:0,method:'Hob',temp:'',note:'Adjust for thickness.'},
+ {name:'Peas',group:'Vegetables',cook:5,prep:0,rest:0,method:'Hob',temp:'',note:'Follow pack timing.'},
+ {name:'Broccoli',group:'Vegetables',cook:6,prep:5,rest:0,method:'Hob',temp:'',note:'Adjust for size and method.'},
+ {name:'Red cabbage',group:'Vegetables',cook:45,prep:10,rest:0,method:'Hob',temp:'',note:'Adjust to your recipe; reheating is different.'},
+ {name:'Gravy',group:'Extras',cook:10,prep:5,rest:0,method:'Hob',temp:'',note:'Include time for finishing with meat juices if needed.'},
+ {name:'Bread sauce',group:'Extras',cook:10,prep:5,rest:0,method:'Hob',temp:'',note:'Adjust to pack or recipe.'},
+ {name:'Christmas pudding',group:'Extras',cook:null,prep:5,rest:0,method:'Microwave',temp:'',note:'Enter pack timing for size and cooking method.'}
+];
+const uid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+const pad=n=>String(n).padStart(2,'0');
+function localValue(n){const d=new Date(n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+function defaultServe(now=Date.now()){const d=new Date(now);d.setHours(13,0,0,0);if(d.getTime()<=now || (d.getMonth()===11&&d.getDate()===24))d.setDate(d.getDate()+1);return d.getTime()}
+function newPlan(now=Date.now()){return {name:'Roast dinner',serve:defaultServe(now),dishes:[],showDone:false}}
+function newDish(p={}){return {id:uid(),name:p.name||'',cook:p.cook===undefined?null:p.cook,prep:p.prep||0,rest:p.rest||0,method:p.method||'Oven',temp:p.temp||'',note:p.note||'',shift:0,preheat:p.preheat||0,ovenDone:null,meat:p.meat??null,prepDone:null,started:null,finished:null}}
+const validDish=d=>Number.isFinite(d.cook)&&d.cook>=0;
+function schedule(d,serve){
+ if(!validDish(d))return null;
+ const plannedStart=serve-(d.cook+d.rest)*M+d.shift*M;
+ const start=d.started??plannedStart,prep=start-d.prep*M,oven=start-Number(d.preheat||0)*M;
+ const check=d.finished??(start+d.cook*M),ready=check+d.rest*M;
+ return {plannedStart,start,prep,oven,check,ready,delay:ready-serve}
+}
+function events(plan){return plan.dishes.flatMap(d=>{
+ const s=schedule(d,plan.serve);if(!s)return [];
+ const base={id:d.id,dish:d.name,method:d.method,temp:d.temp};
+ return [
+ ...(d.method==='Oven'&&d.preheat>0?[{...base,key:'oven',at:d.ovenDone??s.oven,done:!!(d.ovenDone||d.started||d.finished),label:'Oven on / preheat',duration:d.preheat}]:[]),
+ ...(d.prep>0?[{...base,key:'prep',at:d.prepDone??s.prep,done:!!(d.prepDone||d.started||d.finished),label:'Prepare',duration:d.prep}]:[]),
+ {...base,key:'start',at:s.start,done:!!(d.started||d.finished),label:d.cook===0?'Begin task':'Start cooking',duration:d.cook},
+ {...base,key:'check',at:s.check,done:!!d.finished,label:d.cook===0?'Finish task':'Check / remove',duration:d.rest},
+ ...(d.rest>0?[{...base,key:'ready',at:s.ready,done:!!d.finished&&Date.now()>=s.ready,label:'Rest complete',duration:0}]:[])
+ ]
+ }).sort((a,b)=>a.at-b.at||['oven','prep','check','ready','start'].indexOf(a.key)-['oven','prep','check','ready','start'].indexOf(b.key)||a.dish.localeCompare(b.dish))}
+function shiftTo(d,serve,time){return Math.round((time-(serve-(d.cook+d.rest)*M))/M)}
+function conflicts(plan){const out=[];const ds=plan.dishes.filter(d=>d.method==='Oven'&&d.temp.trim()&&validDish(d)&&!d.finished);for(let i=0;i<ds.length;i++){for(let j=i+1;j<ds.length;j++){let a=ds[i],b=ds[j],x=schedule(a,plan.serve),y=schedule(b,plan.serve);if(a.temp.trim().toLowerCase()!==b.temp.trim().toLowerCase()&&x.start<y.check&&y.start<x.check)out.push([a.name,b.name])}}return out}
+function clearProgress(plan){return {...plan,dishes:plan.dishes.map(d=>({...d,prepDone:null,ovenDone:null,started:null,finished:null,shift:0}))}}
+return {presets,uid,localValue,defaultServe,newPlan,newDish,validDish,schedule,events,shiftTo,conflicts,clearProgress,M}
+});
+
+</script><script>
+'use strict';
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.RoastMeat=api})(typeof globalThis!=='undefined'?globalThis:this,()=>{
+const FSA='https://www.gov.uk/government/publications/christmas-food-hygiene/christmas-food-hygiene';
+const cookSafe='https://www.food.gov.uk/safety-hygiene/cooking-your-food';
+const sources={
+ turkey:[FSA,'Food Standards Agency'],
+ crown:['https://www.bbcgoodfood.com/howto/guide/how-to-cook-turkey-crown','Good Food / British Turkey'],
+ beef:['https://www.simplybeefandlamb.co.uk/how-to-cook-beef/how-to-cook-roast-beef/','Simply Beef & Lamb'],
+ lamb:['https://www.simplybeefandlamb.co.uk/home/how-to-guides/cooking/lamb/roast','Simply Beef & Lamb'],
+ pork:['https://www.lovepork.co.uk/recipes/roast-leg-of-pork-with-sage-and-onion-stuffing-balls/','Love Pork'],
+ gammon:['https://www.lovepork.co.uk/discover-pork/how-to-guides/gammon-ham/cooking-gammon/','Love Pork']
+};
+const meats=[
+ {id:'turkey',name:'Whole turkey (unstuffed)',fan:160,conventional:180,rest:30,prep:10,src:'turkey'},
+ {id:'crown',name:'Turkey crown (bone-in, unstuffed)',fan:170,conventional:190,rest:30,prep:10,src:'crown'},
+ {id:'chicken',name:'Whole chicken (unstuffed)',fan:160,conventional:180,rest:30,prep:10,src:'turkey'},
+ {id:'duck',name:'Whole duck (unstuffed)',fan:180,conventional:200,rest:30,prep:10,src:'turkey'},
+ {id:'goose',name:'Whole goose (unstuffed)',fan:180,conventional:200,rest:30,prep:10,src:'turkey'},
+ {id:'beef',name:'Roast beef joint',fan:160,conventional:180,rest:30,prep:10,src:'beef',doneness:['Rare','Medium','Well done']},
+ {id:'lamb',name:'Roast lamb joint (leg)',fan:160,conventional:180,rest:30,prep:10,src:'lamb',doneness:['Medium','Well done']},
+ {id:'pork',name:'Roast pork leg (boneless rolled)',fan:160,conventional:180,rest:30,prep:10,src:'pork'},
+ {id:'gammon',name:'Raw gammon joint (roasted)',fan:160,conventional:180,rest:30,prep:10,src:'gammon'}
+];
+const roundMinutes=n=>Math.ceil(n-1e-9);
+function calc(id,weight,unit='kg',doneness='Well done',intact=false){
+ const meat=meats.find(x=>x.id===id),kg=Number(weight)*(unit==='lb'?0.45359237:unit==='g'?0.001:1);
+ if(!meat||!Number.isFinite(kg)||kg<0.1||kg>20)return null;
+ if(meat.doneness&&!meat.doneness.includes(doneness))return null;
+ if(meat.doneness&&doneness!=='Well done'&&!intact)return {blocked:true,message:'Pink or rare beef/lamb is only for intact whole cuts with thoroughly cooked outer surfaces. For rolled, stuffed or minced meat choose well done.'};
+ let rate,extra,basis='kg',endpoint='70°C for 2 min or 75°C for 30 sec',detail='Fully thawed, unstuffed meat in a preheated oven. Check the thickest part before removing.';
+ switch(id){
+ case 'turkey':rate=kg<4.5?45:kg<=6.5?40:35;extra=kg<4.5?20:0;detail='Whole unstuffed turkey. Cook stuffing separately; follow pack instructions first.';break;
+ case 'crown':rate=20;extra=kg<4?70:90;detail='Bone-in, unstuffed crown. The 4kg boundary uses the higher allowance. Boneless or stuffed crowns: use pack instructions.';break;
+ case 'chicken':rate=45;extra=20;break;
+ case 'duck':rate=45;extra=0;break;
+ case 'goose':rate=35;extra=0;break;
+ case 'beef':basis='450g';rate=doneness==='Rare'?20:doneness==='Medium'?25:30;extra=rate;endpoint=doneness==='Rare'?'~60°C (doneness guide; intact cut only)':doneness==='Medium'?'~70°C (doneness guide; intact cut only)':'~80°C (well done)';detail=doneness==='Well done'?'Use recipe for the cut. Cook thoroughly, especially if rolled or stuffed.':'Only intact whole cuts with all outer surfaces thoroughly cooked. Not for rolled, stuffed, minced or vulnerable diners.';break;
+ case 'lamb':basis='450g';rate=doneness==='Medium'?25:30;extra=rate;endpoint=doneness==='Medium'?'70–75°C (doneness guide; intact cut only)':'75–80°C (well done)';detail=doneness==='Medium'?'Only intact whole cuts with fully cooked outer surfaces.':'Use recipe for the cut; slow-roast shoulder may need a different method.';break;
+ case 'pork':basis='450g';rate=30;extra=30;endpoint='70°C for 2 min or 75°C for 30 sec';detail='Single-temperature method for boneless rolled pork leg. Other cuts and crackling methods differ.';break;
+ case 'gammon':basis='450g';rate=30;extra=30;detail='Raw gammon only. Roast covered; uncover near the end if following the source recipe.';break;
+ }
+ const minutes=roundMinutes(rate*(basis==='450g'?kg/0.45:kg)+extra);
+ return {...meat,kg,minutes,endpoint,detail,formula:rate+' min per '+basis+(extra?' + '+extra+' min':''),source:sources[meat.src],doneness:meat.doneness?doneness:null};
+}
+function infer(name=''){const n=name.toLowerCase();if(n.includes('turkey'))return n.includes('whole')?'turkey':n.includes('crown')&&!n.includes('/')?'crown':'turkey';if(n.includes('chicken'))return 'chicken';if(n.includes('beef'))return 'beef';if(n.includes('lamb'))return 'lamb';if(n.includes('gammon')||n.includes('ham'))return 'gammon';if(n.includes('pork')&&!n.includes('blanket'))return 'pork';if(n.includes('duck'))return 'duck';if(n.includes('goose'))return 'goose';return ''}
+const sides=[
+ {name:'Roast potatoes',fan:180,conventional:200,note:'Parboil, then roast until crisp; adjust for size.',src:'https://www.bbcgoodfood.com/videos/techniques/how-roast-potatoes-video'},
+ {name:'Roast parsnips',fan:180,conventional:200,note:'Roast until tender and golden.',src:'https://www.bbcgoodfood.com/recipes/thyme-roasted-vegetables'},
+ {name:'Roast carrots',fan:180,conventional:200,note:'Roast until tender; size affects timing.',src:'https://www.bbcgoodfood.com/recipes/thyme-roasted-vegetables'},
+ {name:'Pigs in blankets',fan:180,conventional:200,note:'Check sausage is thoroughly cooked; pack takes priority.',src:'https://www.bbcgoodfood.com/recipes/jumbo-pigs-blankets'},
+ {name:'Stuffing',fan:180,conventional:200,note:'Cook separately, according to pack/recipe.',src:'https://www.bbcgoodfood.com/recipes/pigs-blankets-christmas-stuffing-balls'},
+ {name:'Yorkshire puddings',fan:200,conventional:220,note:'Preheat tin/oil; use recipe or pack time.',src:'https://www.bbcgoodfood.com/recipes/classic-yorkshire-puddings'},
+ {name:'Cauliflower cheese',fan:180,conventional:200,note:'Heat through until bubbling and golden.',src:'https://www.bbcgoodfood.com/recipes/cauliflower-cheese'}
+];
+function guide(name){return sides.find(x=>x.name.toLowerCase()===String(name).toLowerCase())||null}
+function tempLabel(x,mode){return x[mode==='conventional'?'conventional':'fan']+'°C '+(mode==='conventional'?'conventional':'fan')}
+return {meats,calc,infer,sides,guide,tempLabel,FSA,cookSafe};
+});
+
+</script><script>
+'use strict';
+const C=RoastCore,R=RoastMeat,$=id=>document.getElementById(id),M=C.M,KEY='roast-clock-v1';
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let plan=C.newPlan(),activeView='timeline',editing=null,toastTimer,wakeLock=null,wantWake=false;
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Number.isFinite(saved.serve)&&Array.isArray(saved.dishes))plan={...plan,...saved}}catch{}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(plan));$('saved').textContent='Saved on this device'}catch{$('saved').textContent='Could not save on this device'}}
+function notify(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2500)}
+const time=n=>new Date(n).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const day=n=>new Date(n).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const isSameDay=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();
+const timeDay=n=>time(n)+(isSameDay(n,plan.serve)?'':' · '+day(n));
+const mins=n=>n>=60?Math.floor(n/60)+'h'+(n%60?' '+n%60+'m':''):n+'m';
+function duration(ms){const n=Math.floor(Math.max(0,Math.abs(ms))/1000);return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function until(ms){const n=Math.ceil(Math.abs(ms)/M);return n===0?'Now':mins(n)}
+function find(id){return plan.dishes.find(d=>d.id===id)}
+function syncServe(){const [date,clock]=C.localValue(plan.serve).split('T');$('serve-date').value=date;$('serve-time').value=clock;$('plan-name').value=plan.name}
+function setServe(next){if(!Number.isFinite(next))return;plan.serve=next;syncServe();persist();render()}
+$('plan-name').oninput=e=>{plan.name=e.target.value;persist()};
+for(const id of ['serve-date','serve-time'])$(id).onchange=()=>{const value=new Date($('serve-date').value+'T'+$('serve-time').value).getTime();if(Number.isFinite(value))setServe(value)};
+document.querySelectorAll('[data-serve]').forEach(b=>b.onclick=()=>{setServe(plan.serve+Number(b.dataset.serve)*M);notify('Serving time adjusted')});
+function showView(view){activeView=view;for(const v of ['timeline','dishes']){$('tab-'+v).classList.toggle('active',v===view);$('tab-'+v).setAttribute('aria-selected',String(v===view));$(v+'-view').hidden=v!==view}render()}
+$('tab-timeline').onclick=()=>showView('timeline');$('tab-dishes').onclick=()=>showView('dishes');
+$('show-done').checked=!!plan.showDone;$('show-done').onchange=e=>{plan.showDone=e.target.checked;persist();render()};
+function renderAlerts(){
+ const alert=[];
+ for(const d of plan.dishes){const s=C.schedule(d,plan.serve);if(!s){alert.push('<div class="alert"><strong>'+escape(d.name)+'</strong>: weight or cooking time required. <button class="action ghost" data-edit="'+escape(d.id)+'">Set time</button></div>');continue}
+ if(s.delay>M&&(!d.finished||(d.rest>0&&Date.now()<s.ready))){alert.push('<div class="alert"><strong>'+escape(d.name)+'</strong> may be ready '+escape(until(s.delay))+' after serving. <button class="action ghost" data-edit="'+escape(d.id)+'">Adjust</button></div>')}
+ if(s.delay < -30*M){alert.push('<div class="alert"><strong>'+escape(d.name)+'</strong> is planned to be ready well before serving. Adjust its time or arrange safe hot holding / cooling and reheating as appropriate.</div>')}
+ }
+ const cf=C.conflicts(plan);if(cf.length)alert.push('<div class="alert"><strong>Oven temperature overlap:</strong> '+cf.map(a=>a.map(escape).join(' &amp; ')).join('; ')+'. Check whether the dishes can share the oven.</div>');
+ const active=plan.dishes.filter(d=>d.started&&!d.finished);if(active.length&&plan.serve<Date.now())alert.push('<div class="alert">Serving time has passed. '+active.length+' dish'+(active.length!==1?'es are':' is')+' still cooking; check food safely before serving.</div>');
+ $('alerts').innerHTML=alert.join('')
+}
+function renderClock(){
+ const now=Date.now(),delta=plan.serve-now;$('count-label').textContent=delta>=0?'TIME UNTIL SERVING':'SINCE SERVING TIME';$('countdown').textContent=duration(delta);$('serve-long').textContent=day(plan.serve)+' · '+time(plan.serve);
+ const total=plan.dishes.length,done=plan.dishes.filter(d=>d.finished).length,active=plan.dishes.filter(d=>d.started&&!d.finished).length;
+ $('progress-bar').style.width=(total?done/total*100:0)+'%';$('progress-text').textContent=total?done+' of '+total+' checked / finished'+(active?' · '+active+' cooking':''):'No dishes yet';
+ const pending=C.events(plan).filter(e=>!e.done&&!(e.key==='ready'&&!find(e.id)?.finished));
+ const next=pending[0];const card=$('next-icon').closest('.next-card');card.classList.toggle('urgent',!!next&&next.at<=now);
+ if(next){$('next-label').textContent=next.at<=now?'DUE NOW':'NEXT UP';$('next-title').textContent=next.label+' · '+next.dish;$('next-detail').textContent=timeDay(next.at)+' · '+(next.key==='start'?(next.duration?mins(next.duration)+' cooking':'Task'):next.key==='prep'?mins(next.duration)+' preparation':next.key==='oven'?mins(next.duration)+' preheat'+(next.temp?' · '+next.temp:''):next.key==='check'?(next.duration?'Then rest '+mins(next.duration):'Check it is ready'):'Rest period ends');$('next-time').textContent=next.at<=now?(now-next.at>=M?until(now-next.at)+' late':'Now'):until(next.at-now)}
+ else{$('next-label').textContent=total&&done===total?'ALL CHECKED':'NEXT UP';$('next-title').textContent=total?(done===total?'Ready for the table':'Add missing cook times'):'Add your dishes';$('next-detail').textContent=total?(done===total?'Check that resting food is ready and safe to serve.':'Set a cooking duration for each dish to include it.'):'Choose what you’re cooking to build your timeline.';$('next-time').textContent=''}
+}
+function empty(){return '<div class="empty"><h3>What are we cooking?</h3><p>Choose dishes one at a time, or load an editable Christmas lunch starter. Add the cooking times from your recipes or packaging.</p><div class="empty-actions"><button class="primary" data-pick>＋ Choose a dish</button><button data-christmas>Christmas starter menu</button></div></div>'}
+function eventHTML(e){
+ const d=find(e.id),now=Date.now(),overdue=!e.done&&e.at<now,classes=['event',e.key,e.done?'finished':'',overdue?'overdue':''].join(' ');
+ let info=e.key==='oven'?(d.temp||'Set required temperature')+' · '+mins(d.preheat)+' preheat':e.key==='prep'?mins(d.prep)+' prep':e.key==='start'?(d.cook?mins(d.cook)+' cook':'Task')+' · '+d.method+(d.temp?' · '+d.temp:(R.guide(d.name)?' · Guide: '+R.tempLabel(R.guide(d.name),plan.ovenMode):'')):e.key==='check'?(d.rest?'Check then rest '+mins(d.rest):'Check cooked / ready'):'Resting until '+timeDay(e.at);
+ if(e.done)info='Completed '+timeDay(e.at);else if(overdue)info+=' · '+until(now-e.at)+' overdue';
+ let actions='';
+ if(e.key==='oven'&&!e.done)actions='<button class="action" data-op="oven" data-id="'+d.id+'">Oven on</button>';
+ if(e.key==='prep'&&!e.done)actions='<button class="action" data-op="prep" data-id="'+d.id+'">Prep done</button>';
+ if(e.key==='start'&&!e.done)actions='<button class="action start-action" data-op="start" data-id="'+d.id+'">Start now</button><button class="action ghost" data-op="earlier" data-id="'+d.id+'" title="Move five minutes earlier">−5m</button><button class="action ghost" data-op="later" data-id="'+d.id+'" title="Move five minutes later">+5m</button>';
+ if(e.key==='check'&&!e.done)actions=d.started?'<button class="action check-action" data-op="finish" data-id="'+d.id+'">Checked / done</button><button class="action ghost" data-op="extend" data-id="'+d.id+'">+5m cook</button>':'<button class="action" disabled>Start dish first</button>';
+ if(e.done&&e.key!=='ready')actions='<button class="action ghost" data-op="undo-'+e.key+'" data-id="'+d.id+'">Undo</button>';
+ if(e.key!=='ready')actions+='<button class="action ghost" data-edit="'+d.id+'">Edit</button>';
+ return '<article class="'+classes+'"><div class="event-content"><div class="event-action">'+escape(e.label)+'</div><div class="event-name">'+escape(e.dish)+'</div><div class="event-meta">'+escape(info)+'</div></div>'+(actions?'<div class="event-actions">'+actions+'</div>':'')+'</article>'
+}
+function renderTimeline(){
+ if(!plan.dishes.length){$('timeline').innerHTML=empty();return}
+ const list=C.events(plan).filter(e=>plan.showDone||!e.done);
+ list.push({at:plan.serve,key:'serve'});list.sort((a,b)=>a.at-b.at||(a.key==='serve'?1:b.key==='serve'?-1:0));
+ const groups=new Map();for(const e of list){const at=Math.floor(e.at/M)*M;const arr=groups.get(at)||[];arr.push(e);groups.set(at,arr)}
+ $('timeline').innerHTML=[...groups].map(([at,es])=>'<div class="time-group"><div class="time-stamp">'+escape(time(at))+'<small>'+(!isSameDay(at,plan.serve)?escape(day(at)):'')+'</small></div><div class="event-list">'+es.map(e=>e.key==='serve'?'<article class="event serve-event"><div class="event-content"><div class="event-action">TARGET</div><div class="event-name">Serve '+escape(plan.name||'your roast')+'</div><div class="event-meta">Enjoy your meal!</div></div></article>':eventHTML(e)).join('')+'</div></div>').join('')
+}
+function renderDishes(){
+ if(!plan.dishes.length){$('dishes').innerHTML=empty();return}
+ const ds=[...plan.dishes].sort((a,b)=>(C.schedule(a,plan.serve)?.prep??Infinity)-(C.schedule(b,plan.serve)?.prep??Infinity));
+ $('dishes').innerHTML='<div class="dish-grid">'+ds.map(d=>{
+ let s=C.schedule(d,plan.serve),status=d.finished?'Checked':d.started?'Cooking':s?'Planned':'Set cook time',cls=d.finished?'':d.started?'cooking':s?'':'warn';
+ let shift=d.shift?((d.shift>0?'+':'')+d.shift+' min manual shift'):'Auto timing';
+ let buttons=!d.started&&!d.finished?'<button data-op="earlier" data-id="'+d.id+'"'+(!s?' disabled':'')+'>−5m</button><button data-op="later" data-id="'+d.id+'"'+(!s?' disabled':'')+'>+5m</button><button data-op="start" data-id="'+d.id+'"'+(!s?' disabled':'')+'>Start now</button>':d.started&&!d.finished?'<button data-op="extend" data-id="'+d.id+'">+5m cook</button><button data-op="finish" data-id="'+d.id+'">Checked / done</button>':'<button data-op="undo-check" data-id="'+d.id+'">Undo done</button>';
+ return '<article class="dish"><div class="dish-top"><div><h3>'+escape(d.name)+'</h3><div class="dish-desc">'+escape(d.method)+(d.temp?' · '+escape(d.temp):(R.guide(d.name)?' · Guide: '+escape(R.tempLabel(R.guide(d.name),plan.ovenMode)):''))+' · '+(s?mins(d.cook)+' cook':'Set time')+(d.rest?' · '+mins(d.rest)+' rest':'')+(d.meat?' · '+escape(d.meat.weight)+' '+escape(d.meat.unit):'')+'</div></div><span class="pill '+cls+'">'+status+'</span></div>'+(s?'<div class="dish-timing"><div><span>Start</span><b>'+escape(timeDay(s.start))+'</b></div><div><span>Check</span><b>'+escape(timeDay(s.check))+'</b></div><div><span>Ready</span><b>'+escape(timeDay(s.ready))+'</b></div></div>':'<div class="dish-timing">Enter cook duration</div>')+'<div class="dish-desc">'+escape(d.started?'Actual start recorded':shift)+(d.note?' · '+escape(d.note):'')+'</div><div class="dish-controls">'+buttons+'<button class="edit-button ghost" data-edit="'+d.id+'">Edit</button></div></article>'
+ }).join('')+'</div>'
+}
+function render(){ $('dish-count').textContent=plan.dishes.length;renderClock();renderAlerts();renderTimeline();renderDishes() }
+function update(){persist();render()}
+function addStarter(){
+ if(plan.dishes.length&& !confirm('Add the starter dishes to your current menu?'))return;
+ const names=['Whole turkey','Roast potatoes','Roast parsnips','Roast carrots','Pigs in blankets','Stuffing','Brussels sprouts','Gravy'];
+ for(const name of names){if(!plan.dishes.some(d=>d.name===name))plan.dishes.push(C.newDish(presetWithTemp(C.presets.find(p=>p.name===name))))}
+ if(plan.name==='Roast dinner')plan.name='Christmas lunch';syncServe();update();notify('Starter menu added. Set turkey cooking time and check timings.')
+}
+function presetWithTemp(p){const g=R.guide(p.name);return g?{...p,temp:R.tempLabel(g,plan.ovenMode)}:p}
+function renderPresets(){
+ const q=$('preset-search').value.trim().toLowerCase();const groups=[...new Set(C.presets.map(p=>p.group))];
+ $('preset-list').innerHTML=groups.map(group=>{const ps=C.presets.map((p,i)=>({...p,i})).filter(p=>p.group===group&&p.name.toLowerCase().includes(q));return ps.length?'<div class="preset-group">'+escape(group)+'</div>'+ps.map(p=>'<button class="preset-row" data-preset="'+p.i+'"><span>'+escape(p.name)+'</span><small>'+(p.cook===null?'Set time':mins(p.cook)+' cook')+' · Add</small></button>').join(''):''}).join('')||'<p>No matching presets. Add a custom dish.</p>'
+}
+function openPicker(){$('preset-search').value='';renderPresets();if(!$('picker-dialog').open)$('picker-dialog').showModal()}
+$('add').onclick=openPicker;$('preset-search').oninput=renderPresets;
+function openEdit(p,existing=false){
+ if($('picker-dialog').open)$('picker-dialog').close();editing=existing?{...p}:C.newDish(presetWithTemp(p));
+ $('edit-title').textContent=existing?'Edit dish':'Add dish';$('save-dish').textContent=existing?'Save changes':'Add to plan';$('remove-dish').hidden=!existing;
+ $('dish-name').value=editing.name;$('dish-prep').value=editing.prep;$('dish-cook').value=editing.cook??'';$('dish-rest').value=editing.rest;$('dish-preheat').value=editing.preheat||0;
+ $('dish-method').value=editing.method;$('dish-temp').value=editing.temp;$('dish-note').value=editing.note;
+ $('dish-start').value=editing.shift&&C.validDish(editing)?C.localValue(C.schedule(editing,plan.serve).plannedStart):'';
+ $('start-box').hidden=!!(editing.started||editing.finished);$('edit-error').textContent='';$('cook-hint').textContent=editing.cook===null?'Enter cooking duration from your pack or recipe.':'Check the recipe or pack; all timings are estimates.';
+ setupInline(editing);updateTempTip();$('edit-dialog').showModal();previewForm()
+}
+function readForm(){const val=$('dish-cook').value;return {...editing,name:$('dish-name').value.trim(),cook:val===''?null:Number(val),prep:Number($('dish-prep').value||0),rest:Number($('dish-rest').value||0),preheat:Number($('dish-preheat').value||0),method:$('dish-method').value,temp:$('dish-temp').value.trim(),note:$('dish-note').value.trim()}}
+function previewForm(){
+ if(!editing)return;
+ let d=readForm();if(!C.validDish(d)){$('form-preview').textContent='Enter cooking minutes to calculate start and check times.';$('auto-preview').textContent='';return}
+ if(!d.started&&!d.finished){d.shift=$('dish-start').value?C.shiftTo(d,plan.serve,new Date($('dish-start').value).getTime()):0}
+ const s=C.schedule(d,plan.serve);$('auto-preview').textContent='Automatic: '+timeDay(plan.serve-(d.cook+d.rest)*M);
+ $('form-preview').textContent=(d.preheat>0&&d.method==='Oven'?'Oven on '+timeDay(s.oven)+'  ·  ':'')+(d.prep?'Prep '+timeDay(s.prep)+'  ·  ':'')+'Start '+timeDay(s.start)+'  ·  Check '+timeDay(s.check)+'  ·  Ready '+timeDay(s.ready)+(s.delay>M?'  (after target serving)':'')
+}
+$('dish-form').addEventListener('input',previewForm);$('auto-start').onclick=()=>{$('dish-start').value='';previewForm()};
+$('dish-form').onsubmit=e=>{e.preventDefault();if(!$('inline-meat').hidden&&$('inline-weight').value){const q=cookCalc(getMeatInputs('inline'));if(!q||q.blocked){$('edit-error').textContent=q?.message||'Correct the weight or clear it to enter manual timings.';return}}let d=readForm();if(!d.name||!C.validDish(d)||!Number.isInteger(d.cook)||!Number.isInteger(d.prep)||!Number.isInteger(d.rest)||!Number.isInteger(d.preheat)||d.preheat<0){ $('edit-error').textContent='Enter a dish name and whole-minute durations.';return }
+ if(!d.started&&!d.finished){d.shift=$('dish-start').value?C.shiftTo(d,plan.serve,new Date($('dish-start').value).getTime()):0;if(!Number.isFinite(d.shift)){ $('edit-error').textContent='Choose a valid cooking start time.';return }}
+ const i=plan.dishes.findIndex(x=>x.id===d.id);if(i<0)plan.dishes.push(d);else plan.dishes[i]=d;
+ $('edit-dialog').close();update();notify(i<0?'Dish added':'Timings updated')
+};
+$('remove-dish').onclick=()=>{if(editing&&confirm('Remove '+editing.name+' from the plan?')){plan.dishes=plan.dishes.filter(d=>d.id!==editing.id);$('edit-dialog').close();update();notify('Dish removed')}};
+$('custom').onclick=()=>openEdit({method:'Oven'});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.close){$(b.dataset.close).close();return}
+ if('pick'in b.dataset){openPicker();return}
+ if('christmas'in b.dataset){addStarter();return}
+ if(b.dataset.preset!==undefined){openEdit(presetWithTemp(C.presets[Number(b.dataset.preset)]));return}
+ if(b.dataset.edit){const d=find(b.dataset.edit);if(d)openEdit(d,true);return}
+ if(!b.dataset.op)return;
+ const d=find(b.dataset.id);if(!d)return;
+ switch(b.dataset.op){
+ case 'oven':d.ovenDone=Date.now();break;
+ case 'prep':d.prepDone=Date.now();break;
+ case 'start':if(!C.validDish(d)||d.finished||d.started)return;d.started=Date.now();d.prepDone??=d.started;d.ovenDone??=d.started;notify('Started now; check time updated');break;
+ case 'finish':if(!d.started||d.finished)return; if(confirm('Have you checked that '+d.name+' is cooked and safe? Mark it checked / removed?')){d.finished=Date.now();notify(d.rest?'Rest countdown started':'Dish checked / finished')}else return;break;
+ case 'extend':if(!d.started||d.finished)return;d.cook+=5;notify('Cooking time extended by 5 minutes');break;
+ case 'earlier':if(d.started||!C.validDish(d))return;d.shift-=5;notify('Moved 5 minutes earlier');break;
+ case 'later':if(d.started||!C.validDish(d))return;d.shift+=5;notify('Moved 5 minutes later');break;
+ case 'undo-oven':if(d.started){notify('Undo cooking start first');return}d.ovenDone=null;break;
+ case 'undo-prep':if(d.started){notify('Undo cooking start first');return}d.prepDone=null;break;
+ case 'undo-start':if(d.finished){notify('Undo checked / done first');return}d.started=null;break;
+ case 'undo-check':d.finished=null;break;
+ }
+ update()
+});
+$('reset-progress').onclick=()=>{if(confirm('Keep your dishes and durations, but clear all progress and manual timing shifts for the next roast?')){plan=C.clearProgress(plan);plan.serve=C.defaultServe();syncServe();update();notify('Ready for your next roast')}};
+$('clear-plan').onclick=()=>{if(confirm('Clear the entire plan and start a new roast?')){plan=C.newPlan();syncServe();$('show-done').checked=false;update();notify('New plan ready')}};
+async function holdScreen(){if(!('wakeLock'in navigator)){notify('Your browser does not support keeping the screen on.');return}try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{$('wake').textContent='Keep screen on'});$('wake').textContent='Screen kept on'}catch{notify('Screen lock not available on this device');wantWake=false}}
+$('wake').onclick=async()=>{if(wakeLock&&!wakeLock.released){wantWake=false;await wakeLock.release();$('wake').textContent='Keep screen on'}else{wantWake=true;await holdScreen()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(wantWake&&(!wakeLock||wakeLock.released))holdScreen();render()}});
+
+let calcFromEdit=false,inlineHasCalculated=false,preheatFollowsPrep=false,meatResult=null;
+const meatTypes=R.meats.map(m=>'<option value="'+m.id+'">'+escape(m.name)+'</option>').join('');
+$('meat-type').innerHTML=meatTypes;$('inline-type').innerHTML='<option value="">Select meat / cut</option>'+meatTypes;
+function meatDishName(id){return ({turkey:'Whole turkey',crown:'Turkey crown',chicken:'Roast chicken',duck:'Roast duck',goose:'Roast goose',beef:'Roast beef',lamb:'Roast lamb',pork:'Roast pork leg',gammon:'Roast gammon'})[id]||'Roast meat'}
+function configureDoneness(type,select,label,intactLabel,intact,preferred){
+ const m=R.meats.find(x=>x.id===type),opts=m?.doneness||[];
+ $(label).hidden=!opts.length;
+ $(select).innerHTML=opts.map(v=>'<option>'+escape(v)+'</option>').join('');
+ if(opts.length)$(select).value=opts.includes(preferred)?preferred:'Well done';
+ $(intactLabel).hidden=!opts.length||$(select).value==='Well done';
+ if($(intactLabel).hidden)$(intact).checked=false;
+}
+function getMeatInputs(prefix){
+ const isInline=prefix==='inline',done=isInline?'inline-done':'meat-doneness';
+ return {id:$(prefix+'-type').value,weight:$(prefix+'-weight').value,unit:$(prefix+'-unit').value,oven:$(prefix+'-oven').value,doneness:$(done).value||'Well done',intact:$(prefix+'-intact').checked}
+}
+function cookCalc(x){return R.calc(x.id,x.weight,x.unit,x.doneness,x.intact)}
+function updateTempTip(){
+ const name=$('dish-name').value,guide=R.guide(name),el=$('dish-temp-guide'),m=R.meats.find(a=>a.id===R.infer(name));
+ $('preheat-label').hidden=$('dish-method').value!=='Oven';
+ if($('dish-method').value!=='Oven'){el.hidden=true;return}
+ if(guide){el.hidden=false;el.innerHTML='<strong>Suggested oven:</strong> '+guide.fan+'°C fan / '+guide.conventional+'°C conventional. '+escape(guide.note)+'<br><button type="button" id="apply-guide-temp">Use '+escape(R.tempLabel(guide,plan.ovenMode))+'</button>'; $('apply-guide-temp').onclick=()=>{$('dish-temp').value=R.tempLabel(guide,plan.ovenMode);previewForm()}}
+ else if(m){el.hidden=false;el.innerHTML='<strong>Guide:</strong> use the weight calculator for your exact meat/cut and pack instructions. <br>'+m.fan+'°C fan / '+m.conventional+'°C conventional for '+escape(m.name)+'.'}
+ else {el.hidden=true;el.textContent=''}
+}
+function setupInline(d){
+ const saved=d.meat, inferred=d.name==='Turkey / turkey crown'?'':R.infer(d.name);
+ $('inline-meat').hidden=!(saved||inferred||d.name==='Turkey / turkey crown');
+ $('dish-calc').hidden=!$('inline-meat').hidden;
+ $('inline-type').value=saved?.id||inferred;
+ $('inline-weight').value=saved?.weight??'';
+ $('inline-unit').value=saved?.unit||'kg';
+ $('inline-oven').value=saved?.oven||plan.ovenMode||'fan';
+ configureDoneness($('inline-type').value,'inline-done','inline-done-label','inline-intact-label','inline-intact',saved?.doneness);
+ $('inline-intact').checked=!!saved?.intact;
+ inlineHasCalculated=!!saved;preheatFollowsPrep=!!saved&&Number(d.preheat)===Number(d.prep);
+ $('inline-result').textContent=saved?'Weight estimate saved. Change weight to recalculate, or override individual fields below.':'Enter the meat’s weight to fill cooking time, 30 min rest, preparation and oven-on timings. All can be overridden.';
+ if(saved){const m=cookCalc(saved);if(m&&!m.blocked)$('inline-result').textContent='Estimate '+mins(m.minutes)+' • '+R.tempLabel(m,saved.oven)+' • '+m.formula+'. Your current timings below may include overrides.'}
+}
+function updateInline(){
+ if(!editing)return;
+ const inputs=getMeatInputs('inline'),res=cookCalc(inputs);
+ if(!inputs.weight){$('inline-result').textContent='Enter weight or use a manual cook time below.';editing.meat=null;inlineHasCalculated=false;return}
+ if(!res||res.blocked){$('inline-result').textContent=res?.message||'Enter a valid weight (0.1–20 kg equivalent) and meat type.';return}
+ $('dish-cook').value=res.minutes;$('dish-temp').value=R.tempLabel(res,inputs.oven);$('dish-method').value='Oven';
+ if(!inlineHasCalculated){$('dish-prep').value=res.prep;$('dish-rest').value=30;$('dish-preheat').value=res.prep;inlineHasCalculated=true;preheatFollowsPrep=true}
+ if(editing.name==='Turkey / turkey crown'||/^(Whole turkey|Turkey crown|Roast chicken|Roast beef|Roast lamb|Roast pork|Roast pork leg|Gammon \/ ham|Roast gammon|Roast duck|Roast goose)$/.test($('dish-name').value))$('dish-name').value=meatDishName(res.id);
+ editing.meat={...inputs};plan.ovenMode=inputs.oven;
+ $('inline-result').innerHTML='<strong>'+escape(mins(res.minutes))+' cook · '+escape(R.tempLabel(res,inputs.oven))+'</strong><br>'+escape(res.formula)+' • '+escape(res.endpoint)+'<br><a href="'+escape(res.source[0])+'" target="_blank" rel="noopener">'+escape(res.source[1])+'</a>. Pack instructions and doneness checks take priority. All times below are editable.';
+ updateTempTip();previewForm();
+}
+$('inline-type').onchange=()=>{configureDoneness($('inline-type').value,'inline-done','inline-done-label','inline-intact-label','inline-intact','Well done');updateInline()};
+$('inline-done').onchange=()=>{$('inline-intact-label').hidden=$('inline-done').value==='Well done';updateInline()};
+for(const id of ['inline-weight','inline-unit','inline-oven','inline-intact'])$(id).addEventListener('input',updateInline);
+$('dish-name').addEventListener('input',()=>{updateTempTip();if(R.infer($('dish-name').value)&&$('inline-meat').hidden){$('inline-meat').hidden=false;$('dish-calc').hidden=true;$('inline-type').value=R.infer($('dish-name').value);configureDoneness($('inline-type').value,'inline-done','inline-done-label','inline-intact-label','inline-intact','Well done')}});
+$('dish-method').addEventListener('change',updateTempTip);
+$('dish-prep').addEventListener('input',()=>{if(preheatFollowsPrep&&$('dish-method').value==='Oven'){$('dish-preheat').value=$('dish-prep').value;previewForm()}});
+$('dish-preheat').addEventListener('input',()=>{preheatFollowsPrep=false});
+function openMeat(fromEdit){
+ calcFromEdit=fromEdit;const saved=fromEdit?editing?.meat:null,type=saved?.id||(fromEdit?R.infer($('dish-name').value):null)||'crown';
+ $('meat-type').value=type;$('meat-weight').value=saved?.weight??'';$('meat-unit').value=saved?.unit||'kg';$('meat-oven').value=saved?.oven||plan.ovenMode||'fan';$('meat-rest').value=fromEdit?$('dish-rest').value||30:30;
+ configureDoneness(type,'meat-doneness','doneness-label','intact-label','meat-intact',saved?.doneness);$('meat-intact').checked=!!saved?.intact;
+ $('meat-apply').textContent=fromEdit?'Apply to dish':'Use in new dish';
+ $('meat-dialog').showModal();renderMeat()
+}
+function renderMeat(){
+ const x=getMeatInputs('meat'),r=cookCalc(x),rest=Number($('meat-rest').value);meatResult=null;$('meat-apply').disabled=true;$('meat-plan').hidden=true;
+ if(!x.weight){$('meat-result').textContent='Enter the weight to calculate.';return}
+ if(!r||r.blocked){$('meat-result').textContent=r?.message||'Enter a valid weight (0.1–20 kg equivalent) and meat type.';return}
+ const start=plan.serve-(r.minutes+rest)*M,prepAt=start-r.prep*M;
+ $('meat-result').innerHTML='<div class="calc-stats"><div class="calc-stat"><span>Estimated cook time</span><strong>'+escape(mins(r.minutes))+'</strong></div><div class="calc-stat"><span>Your oven</span><strong>'+escape(R.tempLabel(r,x.oven))+'</strong></div></div><div class="temperature-line">'+r.fan+'°C fan / '+r.conventional+'°C conventional</div><p><strong>Formula:</strong> '+escape(r.formula)+'<br><strong>Meat check:</strong> '+escape(r.endpoint)+'</p><p>'+escape(r.detail)+'</p><p>Source: <a href="'+escape(r.source[0])+'" target="_blank" rel="noopener">'+escape(r.source[1])+'</a></p>';
+ if(!Number.isInteger(rest)||rest<0||rest>240||$('meat-rest').value==='')return;
+ $('meat-plan').hidden=false;$('meat-plan').textContent='Oven on & prepare '+timeDay(prepAt)+' · Cook '+timeDay(start)+' · Rest from '+timeDay(start+r.minutes*M)+' · Serve '+timeDay(plan.serve);
+ meatResult={...r,rest,inputs:x};$('meat-apply').disabled=false
+}
+$('meat-open').onclick=()=>openMeat(false);$('dish-calc').onclick=()=>openMeat(true);
+$('meat-type').onchange=()=>{configureDoneness($('meat-type').value,'meat-doneness','doneness-label','intact-label','meat-intact','Well done');renderMeat()};
+$('meat-doneness').onchange=()=>{$('intact-label').hidden=$('meat-doneness').value==='Well done';renderMeat()};
+for(const id of ['meat-weight','meat-unit','meat-oven','meat-rest','meat-intact'])$(id).addEventListener('input',renderMeat);
+$('meat-apply').onclick=()=>{
+ if(!meatResult)return;
+ const r=meatResult,x=r.inputs;plan.ovenMode=x.oven;const p={name:meatDishName(r.id),cook:r.minutes,prep:r.prep,rest:r.rest,preheat:r.prep,method:'Oven',temp:R.tempLabel(r,x.oven),meat:x,note:r.kg.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+' kg · '+(r.doneness?r.doneness+' · ':'')+'Check '+r.endpoint+'; pack takes priority.'};
+ $('meat-dialog').close();
+ if(calcFromEdit&&editing){$('dish-name').value=$('dish-name').value||p.name;$('dish-cook').value=p.cook;$('dish-prep').value=p.prep;$('dish-rest').value=p.rest;$('dish-preheat').value=p.preheat;$('dish-temp').value=p.temp;$('dish-method').value='Oven';editing.meat=x;setupInline({...editing,prep:p.prep,preheat:p.preheat});updateTempTip();previewForm()}
+ else openEdit(p);
+};
+$('temp-open').onclick=()=>{
+ $('temp-rows').innerHTML=[...R.meats.map(m=>{let r=R.calc(m.id,2,'kg','Well done',true);return {...m,src:r.source[0]}}),...R.sides].map(x=>'<tr><td><a href="'+escape(x.src)+'" target="_blank" rel="noopener">'+escape(x.name)+'</a></td><td>'+x.fan+'°C</td><td>'+x.conventional+'°C</td></tr>').join('');
+ $('temp-dialog').showModal();
+};
+
+syncServe();render();
+setInterval(renderClock,1000);setInterval(()=>{if(!document.hidden&&!$('edit-dialog').open&&!$('picker-dialog').open){renderAlerts();renderTimeline();renderDishes()}},15000);
+
+</script></body></html>
