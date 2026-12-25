@@ -57,11 +57,12 @@ header{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(13
 .wake-control[aria-pressed="true"]{color:#bfe9df!important;border-color:#65a6a6!important;background:#193745!important}
 .wake-shortcut{display:none;position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;border-radius:22px;box-shadow:0 4px 15px #0009;font-size:.84rem;padding:9px 14px}
 @media(max-width:650px){main{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}.wake-shortcut:not([hidden]){display:block}.clock-actions .wake-control{min-height:44px;padding:7px 11px}}
+.roast-anchor{display:grid;gap:5px;border:1px solid #344d78;background:#101826;border-radius:8px;padding:9px;margin-top:9px}.roast-anchor .menu-option{font-size:.83rem;font-weight:750}.roast-anchor .hint{font-size:.76rem;color:#b9cbe7}.roast-anchor #align-roast{justify-self:start;min-height:40px;border-color:#5479bf;color:#d8e5ff}
 </style></head>
 <body>
-<header><div class="header-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="11" stroke="currentColor" stroke-width="2"/><path d="M16 9v8l5 3M12 3h8M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><strong>Roast Clock</strong><small>V3.4.2 · Cooking dashboard</small></div></div><span class="version-tag">DACC DARK · V3.4.2</span></div></header>
+<header><div class="header-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="11" stroke="currentColor" stroke-width="2"/><path d="M16 9v8l5 3M12 3h8M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><strong>Roast Clock</strong><small>V3.5 · Cooking dashboard</small></div></div><span class="version-tag">DACC DARK · V3.5</span></div></header>
 <main>
-<section class="hero"><div class="plan"><label for="plan-name" class="eyebrow">YOUR MEAL</label><input id="plan-name" class="meal-name" value="Roast dinner" maxlength="60" aria-label="Meal name"><div class="serve-fields"><label>Serve date<input id="serve-date" type="date" required></label><label>Serve time<input id="serve-time" type="time" required></label></div><div class="serve-shortcuts" aria-label="Adjust serving time"><button type="button" data-serve="-10">−10 min</button><button type="button" data-serve="-5">−5 min</button><button type="button" data-serve="-1">−1 min</button><button type="button" data-serve="1">+1 min</button><button type="button" data-serve="5">+5 min</button><button type="button" data-serve="10">+10 min</button></div><div class="meal-actions"><button id="save-meal-open" type="button" class="ghost">Save meal</button><button id="meals-open" type="button" class="ghost">Saved meals <span id="meals-count">0</span></button><button id="sync-open" type="button" class="ghost sync-button">↔ Live sync</button></div></div><div class="clock-panel"><div class="eyebrow" id="count-label">READY TO START</div><div id="countdown" class="countdown">--:--:--</div><span id="serve-long"></span><div class="clock-actions"><button id="start-clock" class="primary" type="button">Start cooking</button><span id="clock-state" class="clock-state" hidden>Clock running</span><button id="stop-clock" class="ghost" type="button" hidden>Reset clock</button><button id="wake" class="ghost wake-control" type="button" aria-pressed="false">Keep screen on</button></div><div class="voice-tools"><button id="voice-toggle" type="button" class="ghost" aria-pressed="false">🔊 Voice off</button><button id="voice-test" type="button" class="ghost">Test voice</button><label class="voice-mode-label">Voice type<select id="voice-mode"><option value="recorded">Recorded voice (iPhone)</option><option value="device">Device voice</option></select></label></div><audio id="voice-audio" preload="none" playsinline></audio><p id="voice-hint" class="voice-hint" role="status">Optional spoken task reminders. Keep the app open and screen on.</p><div class="progress-track"><div id="progress-bar"></div></div><div id="progress-text" class="progress-text">No dishes yet</div></div></section>
+<section class="hero"><div class="plan"><label for="plan-name" class="eyebrow">YOUR MEAL</label><input id="plan-name" class="meal-name" value="Roast dinner" maxlength="60" aria-label="Meal name"><div class="serve-fields"><label>Serve date<input id="serve-date" type="date" required></label><label>Serve time<input id="serve-time" type="time" required></label></div><div class="serve-shortcuts" aria-label="Adjust serving time"><button type="button" data-serve="-10">−10 min</button><button type="button" data-serve="-5">−5 min</button><button type="button" data-serve="-1">−1 min</button><button type="button" data-serve="1">+1 min</button><button type="button" data-serve="5">+5 min</button><button type="button" data-serve="10">+10 min</button></div><div class="meal-actions"><button id="save-meal-open" type="button" class="ghost">Save meal</button><button id="meals-open" type="button" class="ghost">Saved meals <span id="meals-count">0</span></button><button id="sync-open" type="button" class="ghost sync-button">↔ Live sync</button></div></div><div class="clock-panel"><div class="eyebrow" id="count-label">READY TO START</div><div id="countdown" class="countdown">--:--:--</div><span id="serve-long"></span><div class="clock-actions"><button id="start-clock" class="primary" type="button">Start cooking</button><span id="clock-state" class="clock-state" hidden>Clock running</span><button id="stop-clock" class="ghost" type="button" hidden>Reset clock</button><button id="wake" class="ghost wake-control" type="button" aria-pressed="false">Keep screen on</button></div><div id="roast-anchor" class="roast-anchor" hidden><label class="menu-option"><input id="follow-roast" type="checkbox" checked> <span id="roast-anchor-label">Follow main roast start</span></label><p class="hint" id="roast-anchor-hint"></p><button id="align-roast" type="button" class="ghost" hidden>Align meal to roast start</button></div><div class="voice-tools"><button id="voice-toggle" type="button" class="ghost" aria-pressed="false">🔊 Voice off</button><button id="voice-test" type="button" class="ghost">Test voice</button><label class="voice-mode-label">Voice type<select id="voice-mode"><option value="recorded">Recorded voice (iPhone)</option><option value="device">Device voice</option></select></label></div><audio id="voice-audio" preload="none" playsinline></audio><p id="voice-hint" class="voice-hint" role="status">Optional spoken task reminders. Keep the app open and screen on.</p><div class="progress-track"><div id="progress-bar"></div></div><div id="progress-text" class="progress-text">No dishes yet</div></div></section>
 <section class="next-card" aria-live="off"><div class="next-icon" id="next-icon" aria-hidden="true">◷</div><div><div class="eyebrow" id="next-label">NEXT UP</div><h2 id="next-title">Add your dishes</h2><div id="next-detail">Choose what you're cooking to build your timeline.</div></div><strong id="next-time"></strong></section>
 <div id="alerts" class="alerts" aria-live="polite"></div>
 <div class="quick-tools"><button id="meat-open" class="tool-tile" type="button"><span class="tool-symbol">∑</span><span><strong>Meat calculator</strong><small>Weight, cooking time &amp; oven settings</small></span></button><button id="temp-open" class="tool-tile" type="button"><span class="tool-symbol">°C</span><span><strong>Temperature guide</strong><small>Fan &amp; conventional</small></span></button></div><div class="controls"><nav class="tabs" aria-label="Planner views"><button id="tab-timeline" class="active" type="button" aria-selected="true">Timeline</button><button id="tab-dishes" type="button" aria-selected="false">Dishes <span id="dish-count">0</span></button></nav><button id="add" type="button" class="primary">＋ Build menu</button></div>
@@ -210,22 +211,54 @@ function voiceDue(plan,now=Date.now(),seen=new Set()){
  if(plan.dishes.length)add({key:'serve',at:plan.serve},'It is your planned serving time. Check that all dishes are ready before serving.');
  return out.sort((a,b)=>a.at-b.at)
 }
+// The main roast is the meal's timing reference. Other dishes retain their manual offsets and actual starts.
+function roastAnchor(plan){
+ const candidates=plan.dishes.filter(d=>validDish(d)&&d.cook>0).map(d=>{
+ const name=String(d.name||'').trim().toLowerCase(),id=String(d.meat?.id||'');
+ const turkey=/\bturkey\b/.test(name)||['turkey','crown'].includes(id);
+ const roast=!!id||/^(?:(?:whole|roast)\s+)?(?:chicken|beef|pork|lamb|duck|goose|gammon|ham)\b/.test(name)||name==='vegetarian main (check ingredients)';
+ return {d,rank:turkey?2:roast?1:0}
+ }).filter(x=>x.rank>0).sort((a,b)=>b.rank-a.rank||(b.d.cook+b.d.rest)-(a.d.cook+a.d.rest));
+ return candidates[0]?.d||null
+}
+function alignToRoast(plan,d,actual=d?.started){
+ if(!d||!Number.isFinite(actual)||!validDish(d))return 0;
+ const delta=actual-schedule(d,plan.serve).plannedStart;
+ if(!Number.isFinite(delta)||Math.abs(delta)<1000)return 0;
+ const old=plan.serve,previous=plan.roastAlignment;
+ plan.serve=old+delta;
+ plan.roastAlignment={dishId:d.id,started:actual,previousServe:previous?.dishId===d.id&&previous.started===actual&&previous.newServe===old?previous.previousServe:old,newServe:plan.serve};
+ return delta
+}
+function startDish(plan,d,now=Date.now()){
+ if(!d||!validDish(d)||d.finished||d.started)return null;
+ const follows=plan.followRoast!==false&&roastAnchor(plan)?.id===d.id;
+ const delta=follows?alignToRoast(plan,d,now):0;
+ if(!Number.isFinite(plan.clockStarted))plan.clockStarted=now;
+ d.started=now;d.prepDone??=now;d.ovenDone??=now;if(d.water>0)d.waterDone??=now;
+ return {follows,delta}
+}
+function undoDishStart(plan,d){
+ if(!d||d.finished)return false;
+ const aligned=plan.roastAlignment;if(aligned?.dishId===d.id&&aligned.started===d.started){if(plan.serve===aligned.newServe)plan.serve=aligned.previousServe;plan.roastAlignment=null}
+ d.started=null;return true
+}
 function shiftTo(d,serve,time){const t=processTotals(d);return Math.round((time-(serve-(d.cook+d.rest+t.after+t.finish)*M))/M)}
 function conflicts(plan){const out=[];const ds=plan.dishes.filter(d=>d.method==='Oven'&&d.temp.trim()&&validDish(d)&&!d.finished);for(let i=0;i<ds.length;i++){for(let j=i+1;j<ds.length;j++){let a=ds[i],b=ds[j],x=schedule(a,plan.serve),y=schedule(b,plan.serve);if(a.temp.trim().toLowerCase()!==b.temp.trim().toLowerCase()&&x.start<y.check&&y.start<x.check)out.push([a.name,b.name])}}return out}
-function clearProgress(plan){return {...plan,clockStarted:null,showDone:false,dishes:plan.dishes.map(d=>({...d,prepDone:null,ovenDone:null,waterDone:null,started:null,finished:null,shift:0,steps:(d.steps||[]).map(x=>({...x,doneAt:null}))}))}}
+function clearProgress(plan){return {...plan,clockStarted:null,roastAlignment:null,showDone:false,dishes:plan.dishes.map(d=>({...d,prepDone:null,ovenDone:null,waterDone:null,started:null,finished:null,shift:0,steps:(d.steps||[]).map(x=>({...x,doneAt:null}))}))}}
 function templateFromPlan(plan,name,now=Date.now(),id=uid()){
- return {id,name:String(name).trim(),savedAt:now,ovenMode:plan.ovenMode||'fan',dishes:plan.dishes.map(d=>{
+ return {id,name:String(name).trim(),savedAt:now,ovenMode:plan.ovenMode||'fan',followRoast:plan.followRoast!==false,dishes:plan.dishes.map(d=>{
  const {id,prepDone,ovenDone,waterDone,started,finished,steps,...settings}=d;return JSON.parse(JSON.stringify({...settings,steps:(steps||[]).map(({doneAt,...step})=>step)}))
  })}
 }
 function planFromTemplate(template,serve){
- return {name:template.name,serve:Number.isFinite(serve)?serve:defaultServe(),dishes:template.dishes.map(d=>({...JSON.parse(JSON.stringify(d)),id:uid(),prepDone:null,ovenDone:null,waterDone:null,started:null,finished:null,steps:(d.steps||[]).map(newStep)})),showDone:false,clockStarted:null,ovenMode:template.ovenMode||'fan'}
+ return {name:template.name,serve:Number.isFinite(serve)?serve:defaultServe(),dishes:template.dishes.map(d=>({...JSON.parse(JSON.stringify(d)),id:uid(),prepDone:null,ovenDone:null,waterDone:null,started:null,finished:null,steps:(d.steps||[]).map(newStep)})),showDone:false,clockStarted:null,ovenMode:template.ovenMode||'fan',followRoast:template.followRoast!==false}
 }
 function clockState(plan,now=Date.now()){
  const running=Number.isFinite(plan.clockStarted);
  return {running,delta:running?plan.serve-now:null,startedAt:running?plan.clockStarted:null}
 }
-return {presets,waterGuide,newStep,suggestedSteps,processTotals,uid,localValue,defaultServe,newPlan,newDish,validDish,schedule,events,shiftTo,conflicts,clearProgress,templateFromPlan,planFromTemplate,clockState,voiceDue,M}
+return {presets,waterGuide,newStep,suggestedSteps,processTotals,uid,localValue,defaultServe,newPlan,newDish,validDish,schedule,events,shiftTo,conflicts,clearProgress,templateFromPlan,planFromTemplate,clockState,voiceDue,roastAnchor,alignToRoast,startDish,undoDishStart,M}
 });
 
 </script><script>
@@ -405,7 +438,19 @@ function renderDishes(){
  return '<article class="dish"><div class="dish-top"><div><h3>'+escape(d.name)+'</h3><div class="dish-desc">'+escape(d.method)+(d.temp?' · '+escape(d.temp):(heatSetting(d.name,d.method)?' · Guide: '+escape(heatSetting(d.name,d.method)):''))+' · '+mins(d.prep)+' prep · '+(s?mins(d.cook)+' cook':'Set time')+(d.rest?' · '+mins(d.rest)+' rest':'')+(d.water>0?' · '+mins(d.water)+' water boil':'')+((d.steps||[]).length?' · '+d.steps.length+' process step'+(d.steps.length===1?'':'s'):'')+(d.meat?' · '+escape(d.meat.weight)+' '+escape(d.meat.unit):'')+'</div></div><span class="pill '+cls+'">'+status+'</span></div>'+(s?'<div class="dish-timing"><div><span>Start</span><b>'+escape(timeDay(s.start))+'</b></div><div><span>Check</span><b>'+escape(timeDay(s.check))+'</b></div><div><span>Ready</span><b>'+escape(timeDay(s.ready))+'</b></div></div>':'<div class="dish-timing">Enter cook duration</div>')+'<div class="dish-desc">'+escape(d.started?'Actual start recorded':shift)+(d.note?' · '+escape(d.note):'')+'</div><div class="dish-controls">'+buttons+'<button class="edit-button ghost" data-edit="'+d.id+'">Edit timings</button></div></article>'
  }).join('')+'</div>')
 }
-function render(){ $('dish-count').textContent=plan.dishes.length;$('meals-count').textContent=meals.length;renderClock();renderAlerts();renderTimeline();renderDishes() }
+function renderRoastAnchor(){
+ const d=C.roastAnchor(plan),panel=$('roast-anchor');panel.hidden=!d;if(!d)return;
+ const on=plan.followRoast!==false;
+ $('follow-roast').checked=on;$('roast-anchor-label').textContent='Follow '+d.name+' start';
+ const delta=Number.isFinite(d.started)?d.started-C.schedule(d,plan.serve).plannedStart:0;
+ const canAlign=on&&Number.isFinite(d.started)&&Math.abs(delta)>=1000;
+ $('align-roast').hidden=!canAlign;
+ $('align-roast').textContent='Align remaining dishes to '+d.name;
+ $('roast-anchor-hint').textContent=!on?'Serving time is fixed. Starting a dish changes only its own timings.':!d.started?'Start this roast early or late and serving time plus all unstarted dishes move with it.':canAlign?'Roast already started. Align the remaining meal to its actual start, or keep your manual serving target.':'Meal aligned to the actual roast start. Started or completed dishes keep their actual times.';
+}
+$('follow-roast').onchange=e=>{plan.followRoast=e.target.checked;update()};
+$('align-roast').onclick=()=>{const d=C.roastAnchor(plan);if(!d||!Number.isFinite(d.started))return;const delta=C.alignToRoast(plan,d);if(delta){syncServe();update();notify('Meal aligned; serving '+timeDay(plan.serve))}else notify('Meal already aligned')};
+function render(){ $('dish-count').textContent=plan.dishes.length;$('meals-count').textContent=meals.length;renderRoastAnchor();renderClock();renderAlerts();renderTimeline();renderDishes() }
 function update(){persist();render()}
 function addStarter(){
  if(plan.dishes.length&& !confirm('Add the starter dishes to your current menu?'))return;
@@ -554,7 +599,7 @@ document.addEventListener('click',e=>{
  case 'water':d.waterDone=Date.now();break;
  case 'oven':d.ovenDone=Date.now();break;
  case 'prep':d.prepDone=Date.now();break;
- case 'start':if(!C.validDish(d)||d.finished||d.started)return;if(!Number.isFinite(plan.clockStarted))plan.clockStarted=Date.now();d.started=Date.now();d.prepDone??=d.started;d.ovenDone??=d.started;if(d.water>0)d.waterDone??=d.started;notify('Started now; check time updated');break;
+ case 'start':{const started=C.startDish(plan,d);if(!started)return;if(started.follows){syncServe();notify('Roast started; meal now serves '+timeDay(plan.serve))}else notify('Started now; check time updated');if(voiceEnabled&&!voiceArmed)activateVoice('Cooking started. Voice reminders are on.');break}
  case 'finish':if(!d.started||d.finished)return; if(confirm('Have you checked that '+d.name+' is cooked and safe? Mark it checked / removed?')){d.finished=Date.now();notify(d.rest?'Rest countdown started':'Dish checked / finished')}else return;break;
  case 'extend':{if(!d.started||d.finished)return;const n=b.dataset.minutes==='1'?1:5;d.cook+=n;notify('Cooking time extended by '+mins(n));break}
  case 'earlier':{if(d.started||!C.validDish(d))return;const n=b.dataset.minutes==='1'?1:5;d.shift-=n;notify('Moved '+mins(n)+' earlier');break}
@@ -562,7 +607,7 @@ document.addEventListener('click',e=>{
  case 'undo-water':if(d.started){notify('Undo cooking start first');return}d.waterDone=null;break;
  case 'undo-oven':if(d.started){notify('Undo cooking start first');return}d.ovenDone=null;break;
  case 'undo-prep':if(d.started){notify('Undo cooking start first');return}d.prepDone=null;break;
- case 'undo-start':if(d.finished){notify('Undo checked / done first');return}d.started=null;break;
+ case 'undo-start':if(d.finished){notify('Undo checked / done first');return}C.undoDishStart(plan,d);syncServe();break;
  case 'undo-check':d.finished=null;break;
  }
  update()
