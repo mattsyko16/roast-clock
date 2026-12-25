@@ -1,0 +1,19 @@
+{
+  "id": "/roast-clock/",
+  "name": "Roast Clock",
+  "short_name": "Roast Clock",
+  "description": "Plan and time your roast dinner.",
+  "start_url": "/roast-clock/",
+  "scope": "/roast-clock/",
+  "display": "standalone",
+  "background_color": "#090c11",
+  "theme_color": "#141922",
+  "icons": [
+    {
+      "src": "./roast-clock-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
