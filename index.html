@@ -48,12 +48,12 @@ header{background:#141922;border-color:#2b3445}
 .sync-button{border-color:#5479bf!important;color:#c1d6ff!important}.sync-button.connected{border-color:#65a6a6!important;color:#bfe9df!important}.sync-button.problem{border-color:#aa793d!important;color:#ffd19b!important}.sync-status{padding:12px 14px;background:#1b2b47;border:1px solid #344d78;border-radius:9px;color:#d6e4ff;font-weight:700}.sync-section{display:grid;gap:9px;padding:12px;border:1px solid #344055;background:#10151e;border-radius:9px}.sync-section h3{margin:0;font-size:1rem}.sync-section p{margin:0}.sync-actions{display:flex;flex-wrap:wrap;gap:8px}.sync-actions button{flex:1}.sync-conflict{border-color:#9a7036;background:#30251c}.sync-conflict h3{color:#ffcf90}#sync-message{color:#b9c9e8;overflow-wrap:anywhere}#sync-link,#sync-code,#sync-join-code{font-size:16px;min-width:0}#sync-code{font-family:ui-monospace,Consolas,monospace;font-size:16px}.sync-phone-note{border-left:3px solid #7ea7ff;padding:7px 10px;background:#1a2130;border-radius:5px}.sync-phone-note strong{color:#d6e4ff}.sync-separator{border:0;border-top:1px solid #344055;margin:2px 0}.sync-section[hidden]{display:none}
 .serve-shortcuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.serve-shortcuts button{padding:5px 4px;white-space:nowrap;font-size:.79rem}.picker-method{grid-template-columns:repeat(2,minmax(0,1fr))}.air-note{color:#b8d8ec}.air-note a{color:#9dbdff}.event-actions button[data-minutes],.dish-controls button[data-minutes]{font-variant-numeric:tabular-nums}.method-temp-heading{margin:12px 0 0;font-size:.96rem;color:#d7e5ff}@media(max-width:650px){.serve-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}.serve-shortcuts button{min-height:38px;font-size:.86rem}}
 .temp-field{display:grid;gap:5px;min-width:0}.temp-adjust{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px;align-items:stretch}.temp-adjust input{padding:8px;min-width:0}.temp-adjust .temp-arrow{min-height:44px;min-width:44px;padding:5px 6px;font-size:.8rem;white-space:nowrap;color:#d8e5ff;background:#1b2b47;border:1px solid #5479bf;border-radius:7px}.picker-method,.form-grid:has(>.temp-field){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:end}@media(max-width:650px){.picker-method,.form-grid:has(>.temp-field){grid-template-columns:minmax(0,1fr)}.temp-adjust .temp-arrow{min-height:46px;min-width:58px;font-size:.88rem}}
-.voice-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}.voice-tools button{min-height:40px;padding:7px 10px;font-size:.85rem}.voice-tools #voice-toggle[aria-pressed="true"]{border-color:#65a6a6;color:#bfe9df;background:#193745}.voice-hint{font-size:.76rem;color:#acc0e1;margin:5px 0 0}
+.voice-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}.voice-tools button{min-height:40px;padding:7px 10px;font-size:.85rem}.voice-tools #voice-toggle[aria-pressed="true"]{border-color:#65a6a6;color:#bfe9df;background:#193745}.voice-hint{font-size:.76rem;color:#acc0e1;margin:5px 0 0}.voice-mode-label{font-size:.76rem;display:flex;gap:5px;align-items:center;flex-wrap:wrap}.voice-mode-label select{min-height:40px;width:auto;max-width:100%;font-size:.82rem;padding:6px 8px}
 </style></head>
 <body>
-<header><div class="header-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="11" stroke="currentColor" stroke-width="2"/><path d="M16 9v8l5 3M12 3h8M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><strong>Roast Clock</strong><small>V3.4 · Cooking dashboard</small></div></div><span class="version-tag">DACC DARK · V3.4</span><button id="wake" class="ghost light" type="button">Keep screen on</button></div></header>
+<header><div class="header-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="11" stroke="currentColor" stroke-width="2"/><path d="M16 9v8l5 3M12 3h8M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><strong>Roast Clock</strong><small>V3.4.1 · Cooking dashboard</small></div></div><span class="version-tag">DACC DARK · V3.4.1</span><button id="wake" class="ghost light" type="button">Keep screen on</button></div></header>
 <main>
-<section class="hero"><div class="plan"><label for="plan-name" class="eyebrow">YOUR MEAL</label><input id="plan-name" class="meal-name" value="Roast dinner" maxlength="60" aria-label="Meal name"><div class="serve-fields"><label>Serve date<input id="serve-date" type="date" required></label><label>Serve time<input id="serve-time" type="time" required></label></div><div class="serve-shortcuts" aria-label="Adjust serving time"><button type="button" data-serve="-10">−10 min</button><button type="button" data-serve="-5">−5 min</button><button type="button" data-serve="-1">−1 min</button><button type="button" data-serve="1">+1 min</button><button type="button" data-serve="5">+5 min</button><button type="button" data-serve="10">+10 min</button></div><div class="meal-actions"><button id="save-meal-open" type="button" class="ghost">Save meal</button><button id="meals-open" type="button" class="ghost">Saved meals <span id="meals-count">0</span></button><button id="sync-open" type="button" class="ghost sync-button">↔ Live sync</button></div></div><div class="clock-panel"><div class="eyebrow" id="count-label">READY TO START</div><div id="countdown" class="countdown">--:--:--</div><span id="serve-long"></span><div class="clock-actions"><button id="start-clock" class="primary" type="button">Start cooking</button><span id="clock-state" class="clock-state" hidden>Clock running</span><button id="stop-clock" class="ghost" type="button" hidden>Reset clock</button></div><div class="voice-tools"><button id="voice-toggle" type="button" class="ghost" aria-pressed="false">🔊 Voice off</button><button id="voice-test" type="button" class="ghost">Test voice</button></div><p id="voice-hint" class="voice-hint" role="status">Optional spoken task reminders. Keep the app open and screen on.</p><div class="progress-track"><div id="progress-bar"></div></div><div id="progress-text" class="progress-text">No dishes yet</div></div></section>
+<section class="hero"><div class="plan"><label for="plan-name" class="eyebrow">YOUR MEAL</label><input id="plan-name" class="meal-name" value="Roast dinner" maxlength="60" aria-label="Meal name"><div class="serve-fields"><label>Serve date<input id="serve-date" type="date" required></label><label>Serve time<input id="serve-time" type="time" required></label></div><div class="serve-shortcuts" aria-label="Adjust serving time"><button type="button" data-serve="-10">−10 min</button><button type="button" data-serve="-5">−5 min</button><button type="button" data-serve="-1">−1 min</button><button type="button" data-serve="1">+1 min</button><button type="button" data-serve="5">+5 min</button><button type="button" data-serve="10">+10 min</button></div><div class="meal-actions"><button id="save-meal-open" type="button" class="ghost">Save meal</button><button id="meals-open" type="button" class="ghost">Saved meals <span id="meals-count">0</span></button><button id="sync-open" type="button" class="ghost sync-button">↔ Live sync</button></div></div><div class="clock-panel"><div class="eyebrow" id="count-label">READY TO START</div><div id="countdown" class="countdown">--:--:--</div><span id="serve-long"></span><div class="clock-actions"><button id="start-clock" class="primary" type="button">Start cooking</button><span id="clock-state" class="clock-state" hidden>Clock running</span><button id="stop-clock" class="ghost" type="button" hidden>Reset clock</button></div><div class="voice-tools"><button id="voice-toggle" type="button" class="ghost" aria-pressed="false">🔊 Voice off</button><button id="voice-test" type="button" class="ghost">Test voice</button><label class="voice-mode-label">Voice type<select id="voice-mode"><option value="recorded">Recorded voice (iPhone)</option><option value="device">Device voice</option></select></label></div><audio id="voice-audio" preload="none" playsinline></audio><p id="voice-hint" class="voice-hint" role="status">Optional spoken task reminders. Keep the app open and screen on.</p><div class="progress-track"><div id="progress-bar"></div></div><div id="progress-text" class="progress-text">No dishes yet</div></div></section>
 <section class="next-card" aria-live="off"><div class="next-icon" id="next-icon" aria-hidden="true">◷</div><div><div class="eyebrow" id="next-label">NEXT UP</div><h2 id="next-title">Add your dishes</h2><div id="next-detail">Choose what you're cooking to build your timeline.</div></div><strong id="next-time"></strong></section>
 <div id="alerts" class="alerts" aria-live="polite"></div>
 <div class="quick-tools"><button id="meat-open" class="tool-tile" type="button"><span class="tool-symbol">∑</span><span><strong>Meat calculator</strong><small>Weight, cooking time &amp; oven settings</small></span></button><button id="temp-open" class="tool-tile" type="button"><span class="tool-symbol">°C</span><span><strong>Temperature guide</strong><small>Fan &amp; conventional</small></span></button></div><div class="controls"><nav class="tabs" aria-label="Planner views"><button id="tab-timeline" class="active" type="button" aria-selected="true">Timeline</button><button id="tab-dishes" type="button" aria-selected="false">Dishes <span id="dish-count">0</span></button></nav><button id="add" type="button" class="primary">＋ Build menu</button></div>
@@ -182,7 +182,7 @@ function events(plan){return plan.dishes.flatMap(d=>{
 function voiceDue(plan,now=Date.now(),seen=new Set()){
  if(!Number.isFinite(plan.clockStarted))return [];
  const dishes=new Map(plan.dishes.map(d=>[d.id,d])),out=[],cutoff=now-10*M;
- function add(e,message){if(!Number.isFinite(e.at)||e.at>now||e.at<cutoff)return;const id=JSON.stringify([plan.clockStarted,e.id||'',e.key,e.stepId||'',e.at]);if(!seen.has(id))out.push({id,at:e.at,message})}
+ function add(e,message){if(!Number.isFinite(e.at)||e.at>now||e.at<cutoff)return;const id=JSON.stringify([plan.clockStarted,e.id||'',e.key,e.stepId||'',e.at]);if(!seen.has(id))out.push({id,at:e.at,message,key:e.key,dish:e.dish||"",method:e.method||"",label:e.label||""})}
  const heat=t=>String(t||'').replace(/°\s*C/gi,' degrees Celsius').replace(/°\s*F/gi,' degrees Fahrenheit');
  for(const e of events(plan)){
   const d=dishes.get(e.id);if(!d)continue;
@@ -296,7 +296,7 @@ function airGuide(name){const n=String(name).toLowerCase();return airGuides.find
 return {meats,calc,infer,sides,guide,tempLabel,FSA,cookSafe,airGuides,airGuide};
 });
 
-</script><script>
+</script><script src="./voice-clips-v1.js"></script><script>
 'use strict';
 const C=RoastCore,R=RoastMeat,$=id=>document.getElementById(id),M=C.M,KEY='roast-clock-v1';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -784,36 +784,59 @@ $('sync-share').onclick=async()=>{try{await navigator.share({title:'Roast Clock 
 function openPairingLink(){const parsed=new URLSearchParams(location.hash.slice(1)),secret=parsed.get('sync');if(!validSyncSecret(secret))return;history.replaceState(null,'',location.pathname+location.search);if(syncState){if(syncState.secret===secret)return; $('sync-message').textContent='Disconnect this device before connecting to a different group.'}else{$('sync-join-code').value=secret;$('sync-message').textContent='Private link detected. Tap Connect to existing plan.'}renderSync();if(!$('sync-dialog').open)$('sync-dialog').showModal()}
 window.addEventListener('hashchange',openPairingLink);window.addEventListener('online',()=>syncTick(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncTick(true)});window.addEventListener('focus',()=>syncTick(true));
 
-// Voice is a local device preference, never part of synced meal data.
-const VOICE_KEY=KEY+'-voice-enabled',VOICE_HISTORY=KEY+'-voice-history';
-const voiceSupported=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance==='function';
-let voiceEnabled=false,voiceArmed=false,voiceActive=null,voiceStarted=0,voiceError='',voiceSeen=new Set();
-try{voiceEnabled=localStorage.getItem(VOICE_KEY)==='1';const old=JSON.parse(localStorage.getItem(VOICE_HISTORY)||'[]');if(Array.isArray(old))voiceSeen=new Set(old.filter(x=>typeof x==='string').slice(-400))}catch{}
+// Both voice modes run locally on this device, with no meal or sync changes.
+const VOICE_KEY=KEY+'-voice-enabled',VOICE_HISTORY=KEY+'-voice-history',VOICE_MODE=KEY+'-voice-mode';
+const nativeVoiceAvailable=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance==='function';
+const recordedClips=window.RoastRecordedVoice||{},recordedAvailable=!!recordedClips.test;
+const applePhone=!!navigator.standalone||/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+let voiceMode=recordedAvailable&&(applePhone||!nativeVoiceAvailable)?'recorded':'device';
+let voiceEnabled=false,voiceArmed=false,voiceActive=null,voiceStarted=0,voiceError='',voiceTestPassed=false,voiceSeen=new Set();
+try{voiceEnabled=localStorage.getItem(VOICE_KEY)==='1';let mode=localStorage.getItem(VOICE_MODE);if(mode==='recorded'&&recordedAvailable||mode==='device'&&nativeVoiceAvailable)voiceMode=mode;const old=JSON.parse(localStorage.getItem(VOICE_HISTORY)||'[]');if(Array.isArray(old))voiceSeen=new Set(old.filter(x=>typeof x==='string').slice(-400))}catch{}
+function isVoiceSupported(){return voiceMode==='recorded'?recordedAvailable:nativeVoiceAvailable}
 function voiceControl(){
- $('voice-toggle').disabled=!voiceSupported;$('voice-test').disabled=!voiceSupported;
- $('voice-toggle').setAttribute('aria-pressed',String(voiceEnabled));
- $('voice-toggle').textContent=voiceEnabled?'🔊 Voice on':'🔇 Voice off';
- $('voice-hint').textContent=!voiceSupported?'Spoken reminders are not supported by this browser.':voiceError||(!voiceEnabled?'Tap Voice off to enable spoken due-task reminders.':!voiceArmed?'Tap Test voice to activate reminders on this visit. Keep the screen on.':'Voice reminders ready. Keep Roast Clock open, screen on and volume up.');
+ const supported=isVoiceSupported();
+ $('voice-mode').value=voiceMode;$('voice-mode').querySelector('[value="recorded"]').disabled=!recordedAvailable;$('voice-mode').querySelector('[value="device"]').disabled=!nativeVoiceAvailable;
+ $('voice-toggle').disabled=!supported;$('voice-test').disabled=!supported;
+ $('voice-toggle').setAttribute('aria-pressed',String(voiceEnabled));$('voice-toggle').textContent=voiceEnabled?'🔊 Voice on':'🔇 Voice off';
+ $('voice-hint').textContent=!supported?'This voice type is unavailable. Try the other voice type.':voiceError||(!voiceEnabled?'Enable voice reminders to hear tasks as they become due.':!voiceArmed?'Tap Test voice on this visit. Keep the phone screen on.':voiceTestPassed?'Voice playback completed. If you heard it, leave this app open with the screen on.':'Voice reminders ready. Keep Roast Clock open, screen on and media volume up.');
 }
-function stopVoice(){if(!voiceSupported)return;voiceActive=null;voiceStarted=0;try{window.speechSynthesis.cancel()}catch{}}
+function stopVoice(){voiceActive=null;voiceStarted=0;try{const a=$('voice-audio');a.onended=null;a.onerror=null;a.pause()}catch{}try{window.speechSynthesis?.cancel()}catch{}}
+function audioSessionPlayback(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}}
 function rememberVoice(ids){for(const id of ids)voiceSeen.add(id);const recent=[...voiceSeen].slice(-400);voiceSeen=new Set(recent);try{localStorage.setItem(VOICE_HISTORY,JSON.stringify(recent))}catch{}}
+function voiceFailed(token){if(voiceActive!==token)return;voiceActive=null;voiceStarted=0;voiceArmed=false;voiceTestPassed=false;voiceError=voiceMode==='device'?'Device voice unavailable. Choose Recorded voice and tap Test voice.':'Audio playback unavailable. Turn off Silent Mode, raise media volume and tap Test voice.';voiceControl()}
+function voiceCompleted(token,ids){if(voiceActive!==token)return;rememberVoice(ids);voiceActive=null;voiceStarted=0;if(!ids.length)voiceTestPassed=true;voiceControl()}
+function recordedKey(event){
+ if(!event)return 'test';let key=event.key==='oven'&&event.method==='Air fryer'?'air':event.key;
+ if(key==='process'&&/par.?boil/i.test(event.label)&&/potato/i.test(event.dish))return 'parboil';
+ if(key==='process'&&/drain/i.test(event.label)&&/potato/i.test(event.dish))return 'drain';
+ const name=String(event.dish||'').trim().toLowerCase();
+ const exact=key+'|'+name;if(recordedClips[exact])return exact;
+ return recordedClips[key]?key:'process'
+}
+function speakRecorded(event=null){
+ if(!recordedAvailable||voiceActive)return;const clip=recordedClips[recordedKey(event)],a=$('voice-audio'),token={mode:'recorded'};
+ voiceActive=token;voiceStarted=Date.now();
+ a.onended=()=>voiceCompleted(token,event?[event.id]:[]);a.onerror=()=>voiceFailed(token);
+ try{a.src='data:audio/mpeg;base64,'+clip;a.volume=1;a.muted=false;const pending=a.play();if(pending?.catch)pending.catch(()=>voiceFailed(token))}catch{voiceFailed(token)}
+}
 function speakVoice(message,ids=[]){
- if(!voiceSupported||voiceActive)return;
+ if(!nativeVoiceAvailable||voiceActive)return;
  const synth=window.speechSynthesis,u=new window.SpeechSynthesisUtterance(message);
  u.lang='en-GB';u.rate=.95;u.volume=1;
  try{const voice=synth.getVoices().find(v=>v.localService&&v.lang.toLowerCase()==='en-gb');if(voice)u.voice=voice}catch{}
  voiceActive=u;voiceStarted=Date.now();
- u.onend=()=>{if(voiceActive!==u)return;rememberVoice(ids);voiceActive=null;voiceStarted=0;voiceControl()};
- u.onerror=()=>{if(voiceActive!==u)return;voiceActive=null;voiceStarted=0;voiceArmed=false;voiceError='Voice playback blocked or unavailable. Tap Test voice and check your volume.';voiceControl()};
- try{synth.speak(u)}catch{voiceActive=null;voiceStarted=0;voiceArmed=false;voiceError='Voice playback unavailable. Tap Test voice.';voiceControl()}
+ u.onend=()=>voiceCompleted(u,ids);u.onerror=()=>voiceFailed(u);
+ try{synth.speak(u)}catch{voiceFailed(u)}
 }
-function activateVoice(message='This is Roast Clock. Voice reminders are ready.'){if(!voiceSupported)return;stopVoice();voiceError='';voiceArmed=true;voiceControl();speakVoice(message)}
-$('voice-toggle').onclick=()=>{if(!voiceSupported)return;voiceEnabled=!voiceEnabled;try{localStorage.setItem(VOICE_KEY,voiceEnabled?'1':'0')}catch{}if(voiceEnabled)activateVoice('Voice reminders are on. Keep Roast Clock open while cooking.');else{stopVoice();voiceArmed=false;voiceError='';voiceControl()}};
+function activateVoice(message='This is Roast Clock. Voice reminders are ready.'){if(!isVoiceSupported())return;stopVoice();audioSessionPlayback();voiceError='';voiceTestPassed=false;voiceArmed=true;voiceControl();if(voiceMode==='recorded')speakRecorded();else speakVoice(message)}
+$('voice-mode').onchange=()=>{stopVoice();voiceMode=$('voice-mode').value;try{localStorage.setItem(VOICE_MODE,voiceMode)}catch{}voiceArmed=false;voiceError='';voiceTestPassed=false;voiceControl();};
+$('voice-toggle').onclick=()=>{if(!isVoiceSupported())return;voiceEnabled=!voiceEnabled;try{localStorage.setItem(VOICE_KEY,voiceEnabled?'1':'0')}catch{}if(voiceEnabled)activateVoice('Voice reminders are on. Keep Roast Clock open while cooking.');else{stopVoice();voiceArmed=false;voiceTestPassed=false;voiceError='';try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch{}voiceControl()}};
 $('voice-test').onclick=()=>activateVoice(voiceEnabled?'This is Roast Clock. Voice reminders are ready.':'This is Roast Clock. Voice test. Turn on voice reminders to hear cooking tasks.');
 function voiceTick(){
- if(!voiceSupported||!voiceEnabled||!voiceArmed||document.hidden||!Number.isFinite(plan.clockStarted))return;
- if(voiceActive){if(Date.now()-voiceStarted>45000){stopVoice();voiceArmed=false;voiceError='Voice playback paused. Tap Test voice to resume.';voiceControl()}return}
- const due=C.voiceDue(plan,Date.now(),voiceSeen).slice(0,3);if(due.length)speakVoice(due.map(x=>x.message).join(' '),due.map(x=>x.id))
+ if(!isVoiceSupported()||!voiceEnabled||!voiceArmed||document.hidden||!Number.isFinite(plan.clockStarted))return;
+ if(voiceActive){if(Date.now()-voiceStarted>45000){stopVoice();voiceArmed=false;voiceError='Voice playback stalled. Tap Test voice to resume.';voiceControl()}return}
+ const due=C.voiceDue(plan,Date.now(),voiceSeen).slice(0,3);if(!due.length)return;
+ if(voiceMode==='recorded')speakRecorded(due[0]);else speakVoice(due.map(x=>x.message).join(' '),due.map(x=>x.id))
 }
 voiceControl();
 syncServe();render();renderSync();openPairingLink();if(syncState)syncTick(true);setInterval(()=>syncTick(),5000);
