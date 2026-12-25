@@ -62,7 +62,7 @@ header{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(13
 @media(max-width:650px){.next-card{grid-template-columns:40px minmax(0,1fr);padding:14px;gap:8px;margin-bottom:13px}.next-card .next-icon{width:40px;height:40px;font-size:1.45rem;align-self:start}.next-card h2{font-size:1.5rem;line-height:1.15}.next-card #next-detail{font-size:.93rem}.next-card #next-time{grid-column:2;justify-self:start;font-size:1.65rem;padding:5px 12px;line-height:1.2}}
 </style></head>
 <body>
-<header><div class="header-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="11" stroke="currentColor" stroke-width="2"/><path d="M16 9v8l5 3M12 3h8M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><strong>Roast Clock</strong><small>V3.6 · Cooking dashboard</small></div></div><span class="version-tag">DACC DARK · V3.6</span></div></header>
+<header><div class="header-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="11" stroke="currentColor" stroke-width="2"/><path d="M16 9v8l5 3M12 3h8M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><strong>Roast Clock</strong><small>V3.6.1 · Cooking dashboard</small></div></div><span class="version-tag">DACC DARK · V3.6.1</span></div></header>
 <main>
 <section class="next-card" aria-live="off"><div class="next-icon" id="next-icon" aria-hidden="true">◷</div><div><div class="eyebrow" id="next-label">NEXT UP</div><h2 id="next-title">Add your dishes</h2><div id="next-detail">Choose what you're cooking to build your timeline.</div></div><strong id="next-time"></strong></section><section class="hero"><div class="plan"><label for="plan-name" class="eyebrow">YOUR MEAL</label><input id="plan-name" class="meal-name" value="Roast dinner" maxlength="60" aria-label="Meal name"><div class="serve-fields"><label>Serve date<input id="serve-date" type="date" required></label><label>Serve time<input id="serve-time" type="time" required></label></div><div class="serve-shortcuts" aria-label="Adjust serving time"><button type="button" data-serve="-10">−10 min</button><button type="button" data-serve="-5">−5 min</button><button type="button" data-serve="-1">−1 min</button><button type="button" data-serve="1">+1 min</button><button type="button" data-serve="5">+5 min</button><button type="button" data-serve="10">+10 min</button></div><div class="meal-actions"><button id="save-meal-open" type="button" class="ghost">Save meal</button><button id="meals-open" type="button" class="ghost">Saved meals <span id="meals-count">0</span></button><button id="sync-open" type="button" class="ghost sync-button">↔ Live sync</button></div></div><div class="clock-panel"><div class="eyebrow" id="count-label">READY TO START</div><div id="countdown" class="countdown">--:--:--</div><span id="serve-long"></span><div class="clock-actions"><button id="start-clock" class="primary" type="button">Start cooking</button><span id="clock-state" class="clock-state" hidden>Clock running</span><button id="stop-clock" class="ghost" type="button" hidden>Reset clock</button><button id="wake" class="ghost wake-control" type="button" aria-pressed="false">Keep screen on</button></div><div id="roast-anchor" class="roast-anchor" hidden><label class="menu-option"><input id="follow-roast" type="checkbox" checked> <span id="roast-anchor-label">Follow main roast start</span></label><p class="hint" id="roast-anchor-hint"></p><button id="align-roast" type="button" class="ghost" hidden>Align meal to roast start</button></div><div class="voice-tools"><button id="voice-toggle" type="button" class="ghost" aria-pressed="false">🔊 Voice off</button><button id="voice-test" type="button" class="ghost">Test voice</button><label class="voice-mode-label">Voice type<select id="voice-mode"><option value="recorded">Recorded voice (iPhone)</option><option value="device">Device voice</option></select></label></div><audio id="voice-audio" preload="none" playsinline></audio><p id="voice-hint" class="voice-hint" role="status">Optional spoken task reminders. Keep the app open and screen on.</p><div class="progress-track"><div id="progress-bar"></div></div><div id="progress-text" class="progress-text">No dishes yet</div></div></section>
 
@@ -232,17 +232,29 @@ function roastAnchor(plan){
  return candidates[0]?.d||null
 }
 function roastDelta(plan,d,actual=d?.started){
- if(!d||!Number.isFinite(actual)||!validDish(d))return 0;
- const s=schedule({...d,started:actual},plan.serve);return s.ready-plan.serve-(d.shift||0)*M
+ if(!d||!validDish(d))return 0;
+ const s=schedule(Number.isFinite(actual)?{...d,started:actual}:d,plan.serve);return s.ready-plan.serve
 }
 function alignToRoast(plan,d,actual=d?.started){
- if(!d||!Number.isFinite(actual)||!validDish(d))return 0;
+ if(!d||!validDish(d))return 0;
  const delta=roastDelta(plan,d,actual);
- if(!Number.isFinite(delta)||Math.abs(delta)<1000)return 0;
- const old=plan.serve,previous=plan.roastAlignment;
- plan.serve=old+delta;
- plan.roastAlignment={dishId:d.id,started:actual,previousServe:previous?.dishId===d.id&&previous.newServe===old?previous.previousServe:old,newServe:plan.serve};
+ if(!Number.isFinite(delta))return 0;
+ const old=plan.serve,previous=plan.roastAlignment,oldShift=d.shift||0;
+ if(!delta&&!oldShift)return 0;
+ // Current roast finish (after rest and carving) IS the serving reference.
+ // Clearing its planned offset leaves its actual timing intact, or preserves its previously planned timing.
+ plan.serve=old+delta;d.shift=0;
+ if(Number.isFinite(actual)){
+ const cumulative=previous?.dishId===d.id&&previous.newServe===old;
+ plan.roastAlignment={dishId:d.id,started:actual,previousServe:cumulative?previous.previousServe:old,previousShift:cumulative?(previous.previousShift??oldShift):oldShift,newServe:plan.serve};
+ }else plan.roastAlignment=null;
  return delta
+}
+function alignRemainingToRoast(plan,d){
+ if(!d||!validDish(d))return null;
+ const delta=alignToRoast(plan,d);let reset=0;
+ for(const other of plan.dishes)if(other.id!==d.id&&!Number.isFinite(other.started)&&!Number.isFinite(other.finished)&&other.shift){other.shift=0;reset++}
+ return {delta,reset,serve:plan.serve}
 }
 function startDish(plan,d,now=Date.now()){
  if(!d||!validDish(d)||d.finished||d.started)return null;
@@ -254,7 +266,7 @@ function startDish(plan,d,now=Date.now()){
 }
 function undoDishStart(plan,d){
  if(!d||d.finished)return false;
- const aligned=plan.roastAlignment;if(aligned?.dishId===d.id&&aligned.started===d.started){if(plan.serve===aligned.newServe)plan.serve=aligned.previousServe;plan.roastAlignment=null}
+ const aligned=plan.roastAlignment;if(aligned?.dishId===d.id&&aligned.started===d.started){if(plan.serve===aligned.newServe){plan.serve=aligned.previousServe;d.shift=aligned.previousShift??d.shift}plan.roastAlignment=null}
  d.started=null;return true
 }
 function shiftTo(d,serve,time){const t=processTotals(d);return Math.round((time-(serve-(d.cook+d.rest+t.after+t.finish)*M))/M)}
@@ -272,7 +284,7 @@ function clockState(plan,now=Date.now()){
  const running=Number.isFinite(plan.clockStarted);
  return {running,delta:running?plan.serve-now:null,startedAt:running?plan.clockStarted:null}
 }
-return {presets,waterGuide,newStep,suggestedSteps,processTotals,uid,localValue,defaultServe,newPlan,newDish,validDish,schedule,events,shiftTo,conflicts,clearProgress,templateFromPlan,planFromTemplate,clockState,voiceDue,roastAnchor,roastDelta,alignToRoast,startDish,undoDishStart,isTurkey,isPoultry,isCarving,isBasting,basteOffset,carvingStep,basteSteps,roastDefaultSteps,M}
+return {presets,waterGuide,newStep,suggestedSteps,processTotals,uid,localValue,defaultServe,newPlan,newDish,validDish,schedule,events,shiftTo,conflicts,clearProgress,templateFromPlan,planFromTemplate,clockState,voiceDue,roastAnchor,roastDelta,alignToRoast,alignRemainingToRoast,startDish,undoDishStart,isTurkey,isPoultry,isCarving,isBasting,basteOffset,carvingStep,basteSteps,roastDefaultSteps,M}
 });
 
 </script><script>
@@ -454,16 +466,14 @@ function renderDishes(){
 }
 function renderRoastAnchor(){
  const d=C.roastAnchor(plan),panel=$('roast-anchor');panel.hidden=!d;if(!d)return;
- const on=plan.followRoast!==false;
- $('follow-roast').checked=on;$('roast-anchor-label').textContent='Follow '+d.name+' start';
+ const on=plan.followRoast!==false,ready=C.schedule(d,plan.serve).ready,offsets=plan.dishes.filter(x=>x.id!==d.id&&!Number.isFinite(x.started)&&!Number.isFinite(x.finished)&&x.shift).length;
+ $('follow-roast').checked=on;$('roast-anchor-label').textContent='Follow '+d.name+' timing';
  const delta=C.roastDelta(plan,d);
- const canAlign=on&&Number.isFinite(d.started)&&Math.abs(delta)>=1000;
- $('align-roast').hidden=!canAlign;
- $('align-roast').textContent='Align remaining dishes to '+d.name;
- $('roast-anchor-hint').textContent=!on?'Serving time is fixed. Starting a dish changes only its own timings.':!d.started?'Start this roast early or late and serving time plus all unstarted dishes move with it.':canAlign?'Roast already started. Align the remaining meal to its actual cooking and finishing times, or keep your manual serving target.':'Meal aligned to the actual roast timing. Started or completed dishes keep their actual times.';
+ $('align-roast').hidden=!on;$('align-roast').textContent='Align all remaining dishes to '+d.name;
+ $('roast-anchor-hint').textContent=!on?'Serving time is fixed. Starting a dish changes only its own timings.':d.name+' ready '+timeDay(ready)+' (including rest and finishing) · Serving '+timeDay(plan.serve)+'. '+(Math.abs(delta)>=1000||offsets?'Align to keep this roast exactly as timed and schedule unstarted dishes to its ready time.'+(offsets?' This resets '+offsets+' manual side timing offset'+(offsets===1?'':'s')+'.':''):'All automatic timings match the roast. Started or completed dishes keep their actual times.');
 }
 $('follow-roast').onchange=e=>{plan.followRoast=e.target.checked;update()};
-$('align-roast').onclick=()=>{const d=C.roastAnchor(plan);if(!d||!Number.isFinite(d.started))return;const delta=C.alignToRoast(plan,d);if(delta){syncServe();update();notify('Meal aligned; serving '+timeDay(plan.serve))}else notify('Meal already aligned')};
+$('align-roast').onclick=()=>{const d=C.roastAnchor(plan);if(!d)return;const result=C.alignRemainingToRoast(plan,d);if(result){syncServe();update();notify('Roast timing kept; remaining meal serves '+timeDay(plan.serve))}};
 function render(){ $('dish-count').textContent=plan.dishes.length;$('meals-count').textContent=meals.length;renderRoastAnchor();renderClock();renderAlerts();renderTimeline();renderDishes() }
 function update(){persist();render()}
 function addStarter(){
@@ -577,7 +587,7 @@ function actualStartDraft(d){
  return ''
 }
 function followsEditedRoast(d){const all=plan.dishes.some(x=>x.id===d.id)?plan.dishes.map(x=>x.id===d.id?d:x):[...plan.dishes,d];return plan.followRoast!==false&&C.roastAnchor({...plan,dishes:all})?.id===d.id}
-function editedRoastDelta(d){if(!Number.isFinite(d.started)||!followsEditedRoast(d)||!C.validDish(d))return 0;const previous=plan.dishes.find(x=>x.id===d.id),priorReady=previous&&C.schedule(previous,plan.serve)?.ready,newReady=C.schedule(d,plan.serve).ready;return !previous||previous.started!==d.started||priorReady!==newReady?C.roastDelta(plan,d):0}
+function editedRoastDelta(d){if(!Number.isFinite(d.started)||!followsEditedRoast(d)||!C.validDish(d))return 0;return C.roastDelta(plan,d)}
 function refreshAutoBasteInputs(){for(const [i,step] of processDraft.entries()){if(!step.autoBaste)continue;const input=$('process-list').querySelector('[data-process-index="'+i+'"][data-process-field="minutes"]');if(input)input.value=C.basteOffset($('dish-cook').value,step.autoBaste)}}
 function previewForm(){
  if(!editing)return;
